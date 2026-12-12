@@ -24,7 +24,10 @@ def fonts():
                     family, style = ImageFont.truetype(str(p),24,index=i).getname()
                 except (ValueError, OSError):
                     break
-                index.setdefault(family.casefold(),[]).append((style.lower(),str(p),i))
+                desc = (style.lower(),str(p),i)
+                index.setdefault(family.casefold(),[]).append(desc)
+                if style.lower() not in ('regular','normal','book'):
+                    index.setdefault((family+' '+style).casefold(),[]).append(desc)
     for alias,target in {'微软雅黑':'Microsoft YaHei','宋体':'SimSun','游明朝':'Yu Mincho',
                          '黑体':'SimHei','ＭＳ 明朝':'MS Mincho','メイリオ':'Meiryo'}.items():
         if target.casefold() in index:

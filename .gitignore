@@ -10,3 +10,7 @@ build/
 .local/
 *.zip
 .env
+/test.ass
+/test.flv
+*.kfxproj
+*.kfxsession

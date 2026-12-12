@@ -4,7 +4,7 @@ from .ass import Document, block, restore
 from .effects import PRESETS, BASIC, THEMES, Context, effect, color
 from .layout import layout
 
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 
 
 @dataclass
@@ -49,6 +49,12 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
         color(tint)
         tint = tint.upper()
         issue = e.problem
+        face = conf.get('font','')
+        if face:
+            from .layout import fonts
+            if any(c in face for c in '\\{}\r\n,') or face.casefold() not in fonts():
+                raise ValueError('不可用的字体 '+face)
+            e.style = dict(e.style,fontname=face)
         if not issue and not plain and not any(u.tag for u in e.units):
             issue = '无 K 值，整行处理请启用 --plain'
         if not issue:
@@ -64,7 +70,14 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
         for j,(u,x,y,w,h) in enumerate(objects):
             ctx = Context(e,u,x,y,w,h,j,seed,tint,gain)
             PRESETS[name](ctx)
-            events.extend(layer.compile(e) for layer in ctx.layers)
+            for layer in ctx.layers:
+                if layer.z in conf.get('hidden',()):
+                    continue
+                if face and layer.z!=4:
+                    layer.add(r'\fn'+face)
+                if 'layer' in conf:
+                    layer.z += int(conf['layer'])
+                events.append(layer.compile(e))
         if events:
             generated[e.index] = events
     count = sum(map(len,generated.values()))
