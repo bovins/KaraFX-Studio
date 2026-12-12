@@ -21,7 +21,7 @@ with sync_playwright() as p:
     with pg.expect_download() as info:
         pg.click('#save')
     info.value.save_as('output/download.ass')
-    assert Path('output/download.ass').read_text(encoding='utf8').lower()==Path('examples/stardust.ass').read_text(encoding='utf8').lower()
+    assert Path('output/download.ass').read_text(encoding='utf8')==Path('examples/stardust.ass').read_text(encoding='utf8')
     pg.set_input_files('#assfile','examples/summer.ass')
     pg.wait_for_function("document.querySelector('#filename').textContent==='summer.ass'")
     pg.select_option('#scope','one')

@@ -1,5 +1,4 @@
 """Local single-user preview. No uploaded files or remote model requests."""
-import os
 import sys
 import threading
 import webbrowser

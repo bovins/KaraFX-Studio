@@ -1,7 +1,6 @@
 import argparse
 from pathlib import Path
 import json
-import sys
 from . import generate, inspect, PRESETS
 
 

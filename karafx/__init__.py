@@ -47,6 +47,7 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
             raise ValueError('强度范围应为 0–2')
         tint = conf.get('accent',accent) or THEMES.get(name,'#8FE6FF')
         color(tint)
+        tint = tint.upper()
         issue = e.problem
         if not issue and not plain and not any(u.tag for u in e.units):
             issue = '无 K 值，整行处理请启用 --plain'
@@ -77,5 +78,5 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
             parts.append(block(line,group,source.nl) if output=='full'
                          else source.nl.join(group)+source.nl)
         elif output=='full' or i not in source.events:
-            parts.append(line)
+            parts.append(source.saved.get(i,line))
     return Result(''.join(parts),warnings,len(generated),count)

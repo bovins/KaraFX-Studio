@@ -93,7 +93,7 @@ def compose(c,name):
     tint = color(c.accent)
     a = min(340,dur//3)
     b = min(260,dur//3)
-    lag = min(c.index*36,dur//5)
+    lag = min(c.index*40,(dur//50)*10)
     offset = {}
     if name in ('rise','summer','slide'):
         dx,dy = (-h*.37,0) if name=='slide' else (0,h*.22)
@@ -101,7 +101,7 @@ def compose(c,name):
     if name=='drift':
         offset = dict(motion=(h*.35,-h*.16,dur-b,dur))
     if name=='summer':
-        c.layer(start=e.start+lag,z=0,**offset).add(
+        c.layer(start=min(e.start+lag,u.start,e.end-10),z=0,**offset).add(
             fr'\1c{tint}\alpha&H9A&\shad0\bord0\blur{h*.13:.2f}').fade(a,b)
     start = e.start+(lag if name in ('summer','stardust','space','rise','slide','blur') else 0)
     # The first active unit must already exist when its syllable starts.

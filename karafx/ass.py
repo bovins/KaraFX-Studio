@@ -82,7 +82,7 @@ def block(source, rows, nl):
     return nl.join([comment, *rows]) + source[len(source.rstrip('\r\n')):]
 
 
-def restore(doc):
+def restore(doc, saved=None):
     lines = doc.splitlines(keepends=True)
     i, output = 0, []
     while i < len(lines):
@@ -99,6 +99,8 @@ def restore(doc):
                 if (not count or len(rows)!=count or digest(source,rows)!=m[2]
                         or any(not r.startswith('Dialogue:') or not fields(r)[8].startswith('KFX1:') for r in rows)):
                     raise ValueError('KFX1 区块已被编辑或不完整，请使用原稿或保留修改后手动合并')
+                if saved is not None:
+                    saved[len(output)] = line + "".join(rows)
                 output.append(source + rows[-1][len(rows[-1].rstrip('\r\n')):])
                 i += count
                 continue
@@ -124,7 +126,8 @@ class Entry:
 
 class Document:
     def __init__(self, doc):
-        self.raw = restore(doc)
+        self.saved = {}
+        self.raw = restore(doc,self.saved)
         self.nl = '\r\n' if '\r\n' in doc else '\n'
         self.lines = self.raw.splitlines(keepends=True)
         self.entries, self.styles, self.warnings = [], {}, []
@@ -151,6 +154,8 @@ class Document:
                 self.events.add(i)
                 if not line.startswith('Dialogue:'):
                     continue
+                if len(fields(line))==10 and fields(line)[8].startswith('KFX1:'):
+                    self.warnings.append(f'文件行 {i+1} 是独立生成事件，无法从中恢复时轴')
                 if ','.join(fmt)!=EVENT:
                     raise ValueError('只支持标准 ASS v4+ 事件列顺序')
                 p = fields(line)
