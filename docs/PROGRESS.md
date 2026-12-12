@@ -1,5 +1,5 @@
 # 交接记录 · 0.2.0
-使用 feature/studio-0.2 分阶段开发、验证与快进合并。项目入口 desktop.py，便携入口 KaraFX.cmd。Qt 通过兼容宿主测试，PySide6 需要独立依赖环境实测。GitHub 443 仍不可达，提供 Git bundle。不要提交根目录用户测试稿和媒体。实际验证见 TEST_PLAN。
+使用 feature/studio-0.2 分阶段开发、验证与快进合并。项目入口 desktop.py，便携入口 KaraFX.cmd。Windows 上已用 PySide6 6.10.2 完成原生桌面回归，复测步骤见 README。GitHub 远端已有独立初始提交，见 GIT.md。不要提交根目录用户测试稿和媒体。实际验证见 TEST_PLAN。
 
 下阶段优先做自由图层、曲线关键帧写回、可视化路径与工程增量缓存。视频音画时钟还需长时同步验证，媒体重连目前显式选择。
 

@@ -21,6 +21,19 @@
 - 免安装版内置精简 Python、Pillow、Tcl/Tk。解压后无需联网。完整 ASS、工程、当前会话仅与本机交互；主动连接的外部 MCP 客户端可能按自身配置向模型传输数据。
 - 源码使用 Python 3.10+。根目录执行 python -m pip install ".[desktop]" 安装 PySide6 Essentials 与 Pillow，然后用 python desktop.py --host qt。可用 python desktop.py --host tk 显式选择离线宿主。Qt 与 Tk 共用工作区、命令和渲染逻辑。旧浏览器原型仍可通过 python launch.py 运行，不包含 0.2 工程功能。
 
+## Windows x64 桌面验收
+
+源码目录的 KaraFX.cmd 优先使用随包 runtime，其次使用项目 .venv，最后使用系统 Python。以下命令可创建独立的 Qt 环境。测试需要 FFmpeg 和 libass，可先用 python tools/demo.py 生成演示视频。
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "Pillow>=10"
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r tools/qt-win64.txt
+.\.venv\Scripts\python.exe tools/pyside6_check.py
+~~~
+
+锁定文件适用于标准 Windows x64 CPython 3.10 至 3.14。已有 Pillow 且无法在线安装 Qt 时，将 PyPI 上 PySide6-Essentials 和 shiboken6 的 6.10.2 版 cp39-abi3-win_amd64.whl 放入 .local\wheels，在 Qt 安装命令中加入 --no-index --find-links=.local\wheels。验收脚本输出 output/PySide6-Studio.png，只读示例，不读取个人字幕。
+
 ## 命令行
 
 在项目根目录执行。便携版可将 python 替换成 .\runtime\python.exe。
