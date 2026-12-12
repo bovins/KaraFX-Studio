@@ -1,0 +1,81 @@
+"""KaraFX headless API."""
+from dataclasses import dataclass
+from .ass import Document, block, restore
+from .effects import PRESETS, BASIC, THEMES, Context, effect, color
+from .layout import layout
+
+__version__ = '0.1.0'
+
+
+@dataclass
+class Result:
+    text: str
+    warnings: list
+    processed: int
+    events: int
+
+
+def inspect(doc):
+    source = Document(doc)
+    return dict(width=source.width,height=source.height,warnings=source.warnings,
+                presets=list(PRESETS),lines=[
+        dict(id=e.number,start=e.start,end=e.end,style=e.fields[3],
+             text=e.text or e.fields[9],problem=e.problem,units=[vars(u) for u in e.units])
+        for e in source.entries])
+
+
+def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
+             style=None, lines=None, output='full', accent=None, strength=1.0,
+             overrides=None):
+    if output not in ('full','effects','clipboard','restore'):
+        raise ValueError('输出模式错误')
+    if output=='restore':
+        return Result(restore(doc),[],0,0)
+    source = Document(doc)
+    warnings = list(source.warnings)
+    generated = {}
+    overrides = overrides or {}
+    for e in source.entries:
+        if (lines is not None and e.number not in lines) or (style and e.fields[3]!=style):
+            continue
+        conf = overrides.get(str(e.number),{})
+        name = conf.get('preset',preset)
+        if name not in PRESETS:
+            raise ValueError('未知特效 '+str(name))
+        gain = float(conf.get('strength',strength))
+        if not 0<=gain<=2:
+            raise ValueError('强度范围应为 0–2')
+        tint = conf.get('accent',accent) or THEMES.get(name,'#8FE6FF')
+        color(tint)
+        issue = e.problem
+        if not issue and not plain and not any(u.tag for u in e.units):
+            issue = '无 K 值，整行处理请启用 --plain'
+        if not issue:
+            try:
+                objects = list(layout(source,e,conf.get('mode',mode)))
+                int(e.fields[0])
+            except (KeyError,ValueError,IndexError,OSError) as ex:
+                issue = str(ex)
+        if issue:
+            warnings.append(f'第 {e.number} 行跳过：{issue}')
+            continue
+        events = []
+        for j,(u,x,y,w,h) in enumerate(objects):
+            ctx = Context(e,u,x,y,w,h,j,seed,tint,gain)
+            PRESETS[name](ctx)
+            events.extend(layer.compile(e) for layer in ctx.layers)
+        if events:
+            generated[e.index] = events
+    count = sum(map(len,generated.values()))
+    if output=='clipboard':
+        return Result(source.nl.join(row for group in generated.values() for row in group),
+                      warnings,len(generated),count)
+    parts = []
+    for i,line in enumerate(source.lines):
+        if i in generated:
+            group = generated[i]
+            parts.append(block(line,group,source.nl) if output=='full'
+                         else source.nl.join(group)+source.nl)
+        elif output=='full' or i not in source.events:
+            parts.append(line)
+    return Result(''.join(parts),warnings,len(generated),count)
