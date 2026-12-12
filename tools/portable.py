@@ -5,10 +5,12 @@ import subprocess
 from pathlib import Path
 import zipfile
 import PIL
+import PySide6
+import shiboken6
 
 base=Path(sys.base_prefix)
 root=Path(__file__).resolve().parents[1]
-destination=root/'dist'/'0.2.0'/'KaraFX-Studio'
+destination=root/'dist'/'0.3.0'/'KaraFX-Studio'
 runtime=destination/'runtime'
 runtime.mkdir(parents=True,exist_ok=True)
 for f in subprocess.check_output(['git','ls-files'],cwd=root).decode().splitlines():
@@ -35,6 +37,30 @@ pil=Path(PIL.__file__).parent
 shutil.copytree(pil,runtime/'PIL',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
 for p in pil.parent.glob('pillow*.dist-info/licenses'):
     shutil.copytree(p,runtime/'Pillow-licenses',dirs_exist_ok=True)
+assert PySide6.__version__==shiboken6.__version__=='6.10.2'
+qt=Path(PySide6.__file__).parent
+for src in [qt,Path(shiboken6.__file__).parent]:
+    dest=runtime/src.name
+    dest.mkdir(exist_ok=True)
+    for pattern in ['*.py','msvcp*.dll','vcruntime*.dll','concrt*.dll','*.abi3.dll','Shiboken.pyd']:
+        for f in src.glob(pattern):
+            if f.name!='pyside6qml.abi3.dll':
+                shutil.copyfile(f,dest/f.name)
+for name in ['Core','Gui','Widgets','Test']:
+    for fn in [f'Qt{name}.pyd',f'Qt6{name}.dll']:
+        shutil.copyfile(qt/fn,runtime/'PySide6'/fn)
+for folder in ['platforms','styles']:
+    dest=runtime/'PySide6/plugins'/folder
+    dest.mkdir(parents=True,exist_ok=True)
+    for dll in (qt/'plugins'/folder).glob('*.dll'):
+        if dll.name!='qdirect2d.dll':
+            shutil.copyfile(dll,dest/dll.name)
+licenses=runtime/'Qt-licenses'
+licenses.mkdir(exist_ok=True)
+for f in ['LGPL-3.0.txt','GPL-3.0.txt']:
+    shutil.copyfile(root/'.local/licenses'/f,licenses/f)
+for f in ['Tide.kfxproj','Tide.ass']:
+    shutil.copyfile(root/'output'/f,destination/'examples'/f)
 for n in ['summer','stardust','space','sea']:
     shutil.copyfile(root/f'output/{n}.mp4',destination/f'examples/{n}.mp4')
 for n in ['verification.json','desktop.png']:
@@ -42,4 +68,6 @@ for n in ['verification.json','desktop.png']:
 subprocess.run([str(runtime/'python.exe'),'-m','unittest','discover','-s','tests'],cwd=destination,check=True)
 subprocess.run([str(runtime/'python.exe'),'-c','import launch,karafx.mcp,sys; print(sys.path)'],cwd=destination,check=True)
 subprocess.run([str(runtime/'python.exe'),'tools/desktop_check.py'],cwd=destination,check=True)
+for test in ('pyside6_check','motion_check'):
+    subprocess.run([str(runtime/'python.exe'),f'tools/{test}.py'],cwd=destination,check=True)
 print(destination)

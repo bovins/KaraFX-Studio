@@ -83,14 +83,16 @@ class Track:
             return min(b,max(a,round((t + index*self.delay)/10)*10))
         return bound(lo+self.start), bound(hi+self.end)
 
-    def at(self, t):
+    def interpolate(self,t,field):
         for a,b in zip(self.keys,self.keys[1:]):
             if t<=b.t:
                 f = max(0, (t-a.t)/(b.t-a.t))
                 f = {'linear': f, 'in': f*f, 'out': f*(2-f), 'smooth': f*f*(3-2*f)}[self.ease]
-                return Key(round(t), **{k:round(getattr(a,k)*(1-f)+getattr(b,k)*f)
-                                       for k in RANGES if k!='t'})
-        return self.keys[-1]
+                return getattr(a,field)*(1-f)+getattr(b,field)*f
+        return getattr(self.keys[-1],field)
+
+    def at(self, t):
+        return Key(round(t), **{k:round(self.interpolate(t,k)) for k in RANGES if k!='t'})
 
 
 def tracks(raw):
@@ -126,4 +128,3 @@ def overlay(ctx, track, z):
         if tags(left)!=tags(right):
             layer.transform(0,end-start,tags(right))
         start,left = end,right
-

@@ -107,4 +107,3 @@ class Animation(unittest.TestCase):
         req['arguments']['revision']=p.revision
         with self.assertRaises(ValueError):
             handle(p,req,True)
-

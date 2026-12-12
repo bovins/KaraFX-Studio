@@ -72,7 +72,7 @@ def draw(e):
         rect(23+i*4,29-v/2,25+i*4,29+v/2,DARK,1)
     text(59,27,'KaraFX',18,FG,bold=True)
     text(133,28,'Studio',16,'#c3bfcd')
-    text(196,30,'0.2',11,ACC)
+    text(196,30,'0.3',11,ACC)
     text(240,29,('●  ' if e.p.dirty else '')+(e.path.name if e.path else e.p.name),13,TEAL if e.p.dirty else MUTED,limit=w-880)
     x=w-617
     for label,fn,width in [('打开',e.open,62),('载入视频',e.attach,78),('保存',e.save,58),('另存',lambda:e.save(True),54),
@@ -101,7 +101,7 @@ def draw(e):
         text(18,y+16,f'{i:02}    '+tm(r['start']),11,ACC if i in e.p.selected else MUTED)
         text(L-18,y+16,('锁  ' if st.locked else '')+r['style'],11,TEAL if st.enabled else MUTED,'rm',limit=L-150)
         text(18,y+39,r['text'],14,FG if st.enabled else '#b5b5c2',limit=L-93)
-        text(L-18,y+40,PRESETS.get(st.preset,'') if st.enabled else '保留',11,ACC if st.enabled else MUTED,'rm',limit=60)
+        text(L-18,y+40,(PRESETS.get(st.preset,'')+(f'   +{len(st.tracks)}' if st.tracks else '')) if st.enabled else '保留',11,ACC if st.enabled else MUTED,'rm',limit=60)
         zone(7,y,L-7,y+58,i,'row')
     if len(ids)>e.visible:
         track=e.visible*61
@@ -205,6 +205,8 @@ def draw(e):
     section(17,B+23,'时间轴')
     text(85,B+24,f'第 {e.id:02} 行    {tm(e.row["start"])} — {tm(e.row["end"])}',12,MUTED)
     button(323,B+10,66,'当前句',lambda:setattr(e,'timeline','line'),e.timeline=='line',ht=26)
+    if hasattr(e.host,'motion'):
+        button(457,B+10,120,'◆   动画图层   '+str(len(s.tracks)),e.host.motion,bool(s.tracks),ht=26)
     button(396,B+10,50,'全曲',lambda:setattr(e,'timeline','all'),e.timeline=='all',ht=26)
     button(w-333,B+10,98,'仅特效 ASS',lambda:e.export('effects'),ht=26)
     button(w-227,B+10,98,'复制事件行',lambda:e.export('clipboard'),ht=26)
@@ -233,7 +235,7 @@ def draw(e):
             d=u['end']-u['start']
             label=u['text']+(f'    {d} ms' if tx(u['end'])-tx(u['start'])>98 else '')
             track(u['start'],u['end'],B+96,41,'#8064bc' if u['start']<=e.p.at<u['end'] else '#39325b',label)
-        track(r['start'],r['end'],B+141,25,'#234e55' if st.enabled else SOFT,PRESETS.get(st.preset,'') if st.enabled else '保留')
+        track(r['start'],r['end'],B+141,25,'#234e55' if st.enabled else SOFT,(PRESETS.get(st.preset,'')+(f'   +{len(st.tracks)}' if st.tracks else '')) if st.enabled else '保留')
     for j,txt in enumerate(['歌词','K 音节','效果']):
         text(18,B+(79,116,154)[j],txt,12,MUTED)
     if a<=e.p.at<=b:

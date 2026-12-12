@@ -5,7 +5,7 @@ from .effects import PRESETS, BASIC, THEMES, Context, effect, color
 from .layout import layout
 from .motion import overlay, tracks
 
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 
 
 @dataclass
