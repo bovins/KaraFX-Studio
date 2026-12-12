@@ -1,0 +1,139 @@
+[Script Info]
+Title: 潮汐通信 / Letters from the tide
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: JP,MS Mincho,64,&H00FCFCFF,&H00F6EAC4,&H502A1C10,&H98502112,0,0,0,0,100,100,5,0,1,0.8,1,5,60,60,0,1
+Style: CN,Microsoft YaHei,30,&H13FFFDF2,&H005ECFFF,&H70443322,&H80442A1A,0,0,0,0,100,100,4,0,1,0.6,0,2,50,50,274,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Comment: 0,0:00:00.50,0:00:04.30,JP,,0,0,0,KFX1/36/79fb4ea8e0e697d3607e/,{\k45}風{\k30}が{\k55}青{\k40}い{\k50}頁{\k35}を{\k50}め{\k30}く{\k45}る
+Dialogue: 0,0:00:00.50,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(364.00,374.08,364.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}風
+Dialogue: 1,0:00:00.50,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(364.00,374.08,364.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}風
+Dialogue: 2,0:00:00.50,0:00:00.95,JP,,0,0,0,KFX1:1,{\an5\q2\pos(364.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}風
+Dialogue: 3,0:00:00.50,0:00:00.95,JP,,0,0,0,KFX1:1,{\an5\q2\pos(364.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf45\fad(30,120)}風
+Dialogue: 0,0:00:00.54,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(433.00,374.08,433.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}が
+Dialogue: 1,0:00:00.54,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(433.00,374.08,433.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}が
+Dialogue: 2,0:00:00.95,0:00:01.25,JP,,0,0,0,KFX1:1,{\an5\q2\pos(433.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}が
+Dialogue: 3,0:00:00.95,0:00:01.25,JP,,0,0,0,KFX1:1,{\an5\q2\pos(433.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf30\fad(30,120)}が
+Dialogue: 0,0:00:00.58,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(502.00,374.08,502.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}青
+Dialogue: 1,0:00:00.58,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(502.00,374.08,502.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}青
+Dialogue: 2,0:00:01.25,0:00:01.80,JP,,0,0,0,KFX1:1,{\an5\q2\pos(502.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}青
+Dialogue: 3,0:00:01.25,0:00:01.80,JP,,0,0,0,KFX1:1,{\an5\q2\pos(502.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf55\fad(30,120)}青
+Dialogue: 0,0:00:00.62,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(571.00,374.08,571.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}い
+Dialogue: 1,0:00:00.62,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(571.00,374.08,571.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}い
+Dialogue: 2,0:00:01.80,0:00:02.20,JP,,0,0,0,KFX1:1,{\an5\q2\pos(571.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}い
+Dialogue: 3,0:00:01.80,0:00:02.20,JP,,0,0,0,KFX1:1,{\an5\q2\pos(571.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf40\fad(30,120)}い
+Dialogue: 0,0:00:00.66,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(640.00,374.08,640.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}頁
+Dialogue: 1,0:00:00.66,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(640.00,374.08,640.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}頁
+Dialogue: 2,0:00:02.20,0:00:02.70,JP,,0,0,0,KFX1:1,{\an5\q2\pos(640.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}頁
+Dialogue: 3,0:00:02.20,0:00:02.70,JP,,0,0,0,KFX1:1,{\an5\q2\pos(640.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf50\fad(30,120)}頁
+Dialogue: 0,0:00:00.70,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(709.00,374.08,709.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}を
+Dialogue: 1,0:00:00.70,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(709.00,374.08,709.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}を
+Dialogue: 2,0:00:02.70,0:00:03.05,JP,,0,0,0,KFX1:1,{\an5\q2\pos(709.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}を
+Dialogue: 3,0:00:02.70,0:00:03.05,JP,,0,0,0,KFX1:1,{\an5\q2\pos(709.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf35\fad(30,120)}を
+Dialogue: 0,0:00:00.74,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(778.00,374.08,778.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}め
+Dialogue: 1,0:00:00.74,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(778.00,374.08,778.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}め
+Dialogue: 2,0:00:03.05,0:00:03.55,JP,,0,0,0,KFX1:1,{\an5\q2\pos(778.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}め
+Dialogue: 3,0:00:03.05,0:00:03.55,JP,,0,0,0,KFX1:1,{\an5\q2\pos(778.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf50\fad(30,120)}め
+Dialogue: 0,0:00:00.78,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(847.00,374.08,847.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}く
+Dialogue: 1,0:00:00.78,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(847.00,374.08,847.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}く
+Dialogue: 2,0:00:03.55,0:00:03.85,JP,,0,0,0,KFX1:1,{\an5\q2\pos(847.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}く
+Dialogue: 3,0:00:03.55,0:00:03.85,JP,,0,0,0,KFX1:1,{\an5\q2\pos(847.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf30\fad(30,120)}く
+Dialogue: 0,0:00:00.82,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(916.00,374.08,916.00,360.00,0,340)\1c&HFFED89&\alpha&H9A&\shad0\bord0\blur8.32\fad(340,260)}る
+Dialogue: 1,0:00:00.82,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\move(916.00,374.08,916.00,360.00,0,340)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6}る
+Dialogue: 2,0:00:03.85,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\pos(916.00,360.00)\1c&HFFED89&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}る
+Dialogue: 3,0:00:03.85,0:00:04.30,JP,,0,0,0,KFX1:1,{\an5\q2\pos(916.00,360.00)\bord0\shad0\1c&HFFED89&\2a&HFF&\kf45\fad(30,120)}る
+Dialogue: 0,0:00:00.50,0:00:04.30,CN,,0,0,0,,风翻开了蓝色的书页
+Comment: 0,0:00:04.55,0:00:08.30,JP,,0,0,0,KFX1/72/135e2c8272a638364082/,{\k45}波{\k40}の{\k60}間{\k30}に{\k50}星{\k30}が{\k45}灯{\k35}る{\k40}よ
+Dialogue: 1,0:00:04.55,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(364.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(0,150,\fscx112.00\fscy112.00)\t(150,450,\fscx100.00\fscy100.00)\t(0,150,\1c&HFFABB6&)\t(150,450,\1c&HFFFFFF&)}波
+Dialogue: 2,0:00:04.55,0:00:05.00,JP,,0,0,0,KFX1:3,{\an5\q2\pos(364.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}波
+Dialogue: 4,0:00:04.55,0:00:05.14,JP,,0,0,0,KFX1:3,{\an5\q2\move(325.43,353.25,288.78,311.30,0,590)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx73.3\fscy73.3\t(0,590,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:04.55,0:00:04.94,JP,,0,0,0,KFX1:3,{\an5\q2\move(395.82,342.80,426.05,290.39,0,390)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx28.8\fscy28.8\t(0,390,\frz75\fscx5\fscy5)\fad(60,195)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:04.55,0:00:05.20,JP,,0,0,0,KFX1:3,{\an5\q2\move(402.14,352.06,438.38,308.92,0,650)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx71.9\fscy71.9\t(0,650,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:04.55,0:00:05.27,JP,,0,0,0,KFX1:3,{\an5\q2\move(401.77,368.82,437.66,342.44,0,720)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx71.2\fscy71.2\t(0,720,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:04.55,0:00:05.38,JP,,0,0,0,KFX1:3,{\an5\q2\move(381.98,334.33,399.07,273.45,0,830)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx63.8\fscy63.8\t(0,830,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:04.55,0:00:05.07,JP,,0,0,0,KFX1:3,{\an5\q2\move(350.74,387.14,338.14,379.09,0,520)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx39.6\fscy39.6\t(0,520,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 1,0:00:04.59,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(433.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(410,543,\fscx112.00\fscy112.00)\t(543,810,\fscx100.00\fscy100.00)\t(410,543,\1c&HFFABB6&)\t(543,810,\1c&HFFFFFF&)}の
+Dialogue: 2,0:00:05.00,0:00:05.40,JP,,0,0,0,KFX1:3,{\an5\q2\pos(433.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}の
+Dialogue: 4,0:00:05.00,0:00:05.45,JP,,0,0,0,KFX1:3,{\an5\q2\move(408.02,382.38,384.29,369.56,0,450)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx72.2\fscy72.2\t(0,450,\frz75\fscx5\fscy5)\fad(60,225)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.00,0:00:05.52,JP,,0,0,0,KFX1:3,{\an5\q2\move(425.41,388.27,418.20,381.34,0,520)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx53.0\fscy53.0\t(0,520,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.00,0:00:05.57,JP,,0,0,0,KFX1:3,{\an5\q2\move(438.68,331.50,444.07,267.79,0,570)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx72.1\fscy72.1\t(0,570,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.00,0:00:05.53,JP,,0,0,0,KFX1:3,{\an5\q2\move(394.72,367.59,358.36,339.98,0,530)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx35.1\fscy35.1\t(0,530,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.00,0:00:05.59,JP,,0,0,0,KFX1:3,{\an5\q2\move(441.88,331.93,450.32,268.66,0,590)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx51.7\fscy51.7\t(0,590,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.00,0:00:05.41,JP,,0,0,0,KFX1:3,{\an5\q2\move(399.80,344.23,368.25,293.26,0,410)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx44.9\fscy44.9\t(0,410,\frz75\fscx5\fscy5)\fad(60,205)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 1,0:00:04.63,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(502.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(770,970,\fscx112.00\fscy112.00)\t(970,1370,\fscx100.00\fscy100.00)\t(770,970,\1c&HFFABB6&)\t(970,1370,\1c&HFFFFFF&)}間
+Dialogue: 2,0:00:05.40,0:00:06.00,JP,,0,0,0,KFX1:3,{\an5\q2\pos(502.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}間
+Dialogue: 4,0:00:05.40,0:00:06.19,JP,,0,0,0,KFX1:3,{\an5\q2\move(537.17,373.33,570.59,351.47,0,790)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx59.9\fscy59.9\t(0,790,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.40,0:00:05.94,JP,,0,0,0,KFX1:3,{\an5\q2\move(538.53,371.24,573.24,347.28,0,540)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx60.3\fscy60.3\t(0,540,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.40,0:00:06.12,JP,,0,0,0,KFX1:3,{\an5\q2\move(482.56,385.11,464.09,375.01,0,720)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx53.2\fscy53.2\t(0,720,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.40,0:00:05.78,JP,,0,0,0,KFX1:3,{\an5\q2\move(525.45,336.77,547.73,278.34,0,380)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx56.7\fscy56.7\t(0,380,\frz75\fscx5\fscy5)\fad(60,190)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.40,0:00:06.02,JP,,0,0,0,KFX1:3,{\an5\q2\move(539.75,368.87,575.61,342.54,0,620)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx37.2\fscy37.2\t(0,620,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:05.40,0:00:06.17,JP,,0,0,0,KFX1:3,{\an5\q2\move(495.13,331.63,488.61,268.07,0,770)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx50.2\fscy50.2\t(0,770,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 1,0:00:04.67,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(571.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(1330,1430,\fscx112.00\fscy112.00)\t(1430,1630,\fscx100.00\fscy100.00)\t(1330,1430,\1c&HFFABB6&)\t(1430,1630,\1c&HFFFFFF&)}に
+Dialogue: 2,0:00:06.00,0:00:06.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(571.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}に
+Dialogue: 4,0:00:06.00,0:00:06.73,JP,,0,0,0,KFX1:3,{\an5\q2\move(577.11,388.46,582.91,381.71,0,730)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx51.9\fscy51.9\t(0,730,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.00,0:00:06.59,JP,,0,0,0,KFX1:3,{\an5\q2\move(568.19,331.27,565.52,267.34,0,590)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx44.5\fscy44.5\t(0,590,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.00,0:00:06.55,JP,,0,0,0,KFX1:3,{\an5\q2\move(608.84,368.68,644.78,342.15,0,550)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx27.5\fscy27.5\t(0,550,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.00,0:00:06.48,JP,,0,0,0,KFX1:3,{\an5\q2\move(532.83,367.87,496.57,340.54,0,480)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx70.8\fscy70.8\t(0,480,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.00,0:00:06.79,JP,,0,0,0,KFX1:3,{\an5\q2\move(584.53,332.93,597.39,270.65,0,790)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx42.2\fscy42.2\t(0,790,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.00,0:00:06.38,JP,,0,0,0,KFX1:3,{\an5\q2\move(551.54,334.90,533.06,274.60,0,380)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx44.7\fscy44.7\t(0,380,\frz75\fscx5\fscy5)\fad(60,190)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 1,0:00:04.71,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(640.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(1590,1756,\fscx112.00\fscy112.00)\t(1756,2090,\fscx100.00\fscy100.00)\t(1590,1756,\1c&HFFABB6&)\t(1756,2090,\1c&HFFFFFF&)}星
+Dialogue: 2,0:00:06.30,0:00:06.80,JP,,0,0,0,KFX1:3,{\an5\q2\pos(640.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}星
+Dialogue: 4,0:00:06.30,0:00:07.00,JP,,0,0,0,KFX1:3,{\an5\q2\move(604.67,373.11,571.10,351.02,0,700)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx36.6\fscy36.6\t(0,700,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.30,0:00:06.82,JP,,0,0,0,KFX1:3,{\an5\q2\move(646.49,388.41,652.65,381.63,0,520)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx56.8\fscy56.8\t(0,520,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.30,0:00:06.82,JP,,0,0,0,KFX1:3,{\an5\q2\move(670.23,341.34,698.95,287.49,0,520)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx45.3\fscy45.3\t(0,520,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.30,0:00:06.97,JP,,0,0,0,KFX1:3,{\an5\q2\move(607.62,376.65,576.87,358.10,0,670)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx61.7\fscy61.7\t(0,670,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.30,0:00:06.80,JP,,0,0,0,KFX1:3,{\an5\q2\move(632.28,331.75,624.95,268.30,0,500)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx58.4\fscy58.4\t(0,500,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.30,0:00:07.15,JP,,0,0,0,KFX1:3,{\an5\q2\move(636.33,388.68,632.84,382.15,0,850)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx61.4\fscy61.4\t(0,850,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 1,0:00:04.75,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(709.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(2050,2150,\fscx112.00\fscy112.00)\t(2150,2350,\fscx100.00\fscy100.00)\t(2050,2150,\1c&HFFABB6&)\t(2150,2350,\1c&HFFFFFF&)}が
+Dialogue: 2,0:00:06.80,0:00:07.10,JP,,0,0,0,KFX1:3,{\an5\q2\pos(709.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}が
+Dialogue: 4,0:00:06.80,0:00:07.41,JP,,0,0,0,KFX1:3,{\an5\q2\move(680.11,379.74,652.67,364.29,0,610)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx74.0\fscy74.0\t(0,610,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.80,0:00:07.40,JP,,0,0,0,KFX1:3,{\an5\q2\move(706.18,331.27,703.51,267.35,0,600)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx43.0\fscy43.0\t(0,600,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.80,0:00:07.31,JP,,0,0,0,KFX1:3,{\an5\q2\move(729.65,335.41,749.26,275.61,0,510)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx55.2\fscy55.2\t(0,510,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.80,0:00:07.61,JP,,0,0,0,KFX1:3,{\an5\q2\move(670.93,351.89,634.75,308.58,0,810)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx31.2\fscy31.2\t(0,810,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.80,0:00:07.53,JP,,0,0,0,KFX1:3,{\an5\q2\move(741.30,376.73,771.99,358.26,0,730)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx43.8\fscy43.8\t(0,730,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:06.80,0:00:07.37,JP,,0,0,0,KFX1:3,{\an5\q2\move(696.92,387.43,685.45,379.67,0,570)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx63.3\fscy63.3\t(0,570,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 1,0:00:04.79,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(778.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(2310,2460,\fscx112.00\fscy112.00)\t(2460,2760,\fscx100.00\fscy100.00)\t(2310,2460,\1c&HFFABB6&)\t(2460,2760,\1c&HFFFFFF&)}灯
+Dialogue: 2,0:00:07.10,0:00:07.55,JP,,0,0,0,KFX1:3,{\an5\q2\pos(778.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}灯
+Dialogue: 4,0:00:07.10,0:00:07.60,JP,,0,0,0,KFX1:3,{\an5\q2\move(769.15,331.93,760.74,268.65,0,500)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx69.2\fscy69.2\t(0,500,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.10,0:00:07.81,JP,,0,0,0,KFX1:3,{\an5\q2\move(795.18,385.96,811.49,376.72,0,710)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx48.6\fscy48.6\t(0,710,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.10,0:00:07.89,JP,,0,0,0,KFX1:3,{\an5\q2\move(798.63,335.40,818.24,275.60,0,790)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx50.3\fscy50.3\t(0,790,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.10,0:00:07.57,JP,,0,0,0,KFX1:3,{\an5\q2\move(814.24,371.73,848.66,348.27,0,470)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx44.5\fscy44.5\t(0,470,\frz75\fscx5\fscy5)\fad(60,235)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.10,0:00:07.70,JP,,0,0,0,KFX1:3,{\an5\q2\move(794.09,333.67,809.38,272.15,0,600)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx42.7\fscy42.7\t(0,600,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.10,0:00:07.95,JP,,0,0,0,KFX1:3,{\an5\q2\move(776.37,331.22,774.81,267.25,0,850)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx29.4\fscy29.4\t(0,850,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 1,0:00:04.83,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(847.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(2720,2836,\fscx112.00\fscy112.00)\t(2836,3070,\fscx100.00\fscy100.00)\t(2720,2836,\1c&HFFABB6&)\t(2836,3070,\1c&HFFFFFF&)}る
+Dialogue: 2,0:00:07.55,0:00:07.90,JP,,0,0,0,KFX1:3,{\an5\q2\pos(847.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}る
+Dialogue: 4,0:00:07.55,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(846.03,388.79,845.11,382.38,0,750)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx60.4\fscy60.4\t(0,750,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.55,0:00:07.93,JP,,0,0,0,KFX1:3,{\an5\q2\move(807.76,355.74,770.48,316.27,0,380)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx32.9\fscy32.9\t(0,380,\frz75\fscx5\fscy5)\fad(60,190)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.55,0:00:07.94,JP,,0,0,0,KFX1:3,{\an5\q2\move(837.70,332.00,828.86,268.81,0,390)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx46.8\fscy46.8\t(0,390,\frz75\fscx5\fscy5)\fad(60,195)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.55,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(886.12,364.83,923.28,334.47,0,750)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx47.7\fscy47.7\t(0,750,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.55,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(821.04,381.78,796.38,368.37,0,750)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx55.5\fscy55.5\t(0,750,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.55,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(881.79,346.16,914.85,297.11,0,750)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx67.1\fscy67.1\t(0,750,\frz75\fscx5\fscy5)\fad(60,240)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 1,0:00:04.87,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(916.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(3030,3163,\fscx112.00\fscy112.00)\t(3163,3430,\fscx100.00\fscy100.00)\t(3030,3163,\1c&HFFABB6&)\t(3163,3430,\1c&HFFFFFF&)}よ
+Dialogue: 2,0:00:07.90,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\pos(916.00,360.00)\1c&HFFABB6&\bord0\shad0\blur4.16\alpha&H64&\fad(100,140)}よ
+Dialogue: 4,0:00:07.90,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(951.00,373.56,984.26,351.93,0,400)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx33.1\fscy33.1\t(0,400,\frz75\fscx5\fscy5)\fad(60,200)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.90,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(876.34,360.85,838.66,326.50,0,400)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx63.4\fscy63.4\t(0,400,\frz75\fscx5\fscy5)\fad(60,200)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.90,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(887.32,340.10,860.07,285.00,0,400)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx48.7\fscy48.7\t(0,400,\frz75\fscx5\fscy5)\fad(60,200)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.90,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(912.56,331.31,909.29,267.42,0,400)\p1\shad0\bord0\blur0.55\1c&HFFABB6&\fscx48.4\fscy48.4\t(0,400,\frz75\fscx5\fscy5)\fad(60,200)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.90,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(912.92,331.29,910.00,267.37,0,400)\p1\shad0\bord0\blur0.55\1c&HFFFFFF&\fscx69.8\fscy69.8\t(0,400,\frz75\fscx5\fscy5)\fad(60,200)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 4,0:00:07.90,0:00:08.30,JP,,0,0,0,KFX1:3,{\an5\q2\move(944.98,340.32,972.51,285.45,0,400)\p1\shad0\bord0\blur0.55\1c&HBCD9FF&\fscx37.7\fscy37.7\t(0,400,\frz75\fscx5\fscy5)\fad(60,200)}m 0 -9 l 2 -2 7 0 2 2 0 9 -2 2 -7 0 -2 -2
+Dialogue: 0,0:00:04.55,0:00:08.30,CN,,0,0,0,,星星在浪花之间亮起
+Comment: 0,0:00:08.55,0:00:12.50,JP,,0,0,0,KFX1/9/07747a0a48f5f3f1c348/,{\k40}明{\k35}日{\k30}を{\k55}海{\k30}に{\k55}預{\k40}け{\k45}よ{\k65}う
+Dialogue: 1,0:00:08.55,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(364.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(0,133,\1c&H97D5FF&)\t(133,400,\1c&HFFFFFF&)}明
+Dialogue: 1,0:00:08.59,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(433.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(360,476,\1c&H97D5FF&)\t(476,710,\1c&HFFFFFF&)}日
+Dialogue: 1,0:00:08.63,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(502.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(670,770,\1c&H97D5FF&)\t(770,970,\1c&HFFFFFF&)}を
+Dialogue: 1,0:00:08.67,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(571.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(930,1113,\1c&H97D5FF&)\t(1113,1480,\1c&HFFFFFF&)}海
+Dialogue: 1,0:00:08.71,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(640.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(1440,1540,\1c&H97D5FF&)\t(1540,1740,\1c&HFFFFFF&)}に
+Dialogue: 1,0:00:08.75,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(709.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(1700,1883,\1c&H97D5FF&)\t(1883,2250,\1c&HFFFFFF&)}預
+Dialogue: 1,0:00:08.79,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(778.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(2210,2343,\1c&H97D5FF&)\t(2343,2610,\1c&HFFFFFF&)}け
+Dialogue: 1,0:00:08.83,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(847.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(2570,2720,\1c&H97D5FF&)\t(2720,3020,\1c&HFFFFFF&)}よ
+Dialogue: 1,0:00:08.87,0:00:12.50,JP,,0,0,0,KFX1:5,{\an5\q2\pos(916.00,360.00)\fad(340,260)\blur5.76\t(0,340,\blur0)\1c&HFFF9F6&\3c&H473221&\bord0.7\shad0.6\t(2980,3196,\1c&H97D5FF&)\t(3196,3630,\1c&HFFFFFF&)}う
+Dialogue: 0,0:00:08.55,0:00:12.50,CN,,0,0,0,,把明天寄存在海里
