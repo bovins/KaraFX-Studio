@@ -8,11 +8,13 @@ import secrets
 import threading
 
 from .project import atomic_write
+from .motion import Track, PHASES, EASES, RANGES, MAX_KEYS, MAX_TRACKS
+from dataclasses import asdict
 from .mcp import tool, as_text
 
 CHANGE = {
     'revision':{'type':'integer','minimum':0},
-    'changes':{'type':'object','description':'Line IDs mapped to patches. Use fields from studio_state.settings, except locked.'}
+    'changes':{'type':'object','description':'Line IDs mapped to patches. Use fields from studio_state.settings, except locked. Replace tracks as an array using the motion schema returned by studio_state.'}
 }
 LIVE = [
     tool('studio_state','Read the currently shared project, revision, selected lines and settings.'),
@@ -75,6 +77,11 @@ def handle(p,req,writable):
     options=req.get('arguments',{})
     if op=='studio_state':
         return dict(revision=p.revision,writable=writable,selected=p.selected,at=p.at,
+                    resolution=[p.doc.width,p.doc.height],
+                    motion=dict(example=asdict(Track()),phases=PHASES,eases=EASES,ranges=RANGES,
+                                max_tracks=MAX_TRACKS,max_keys=MAX_KEYS,
+                                units='t: 0..1000, x/y: script pixels, start/end/delay: ms, unit: 0 all or 1-based'),
+                    paired={str(i):p.paired(i) for i in p.selected},
                     settings=p.snapshot()['settings'],lines=p.rows,presets=p.info['presets'])
     if op not in ('studio_plan','studio_apply') or set(options)!=set(CHANGE):
         raise ValueError('不支持的命令或参数')

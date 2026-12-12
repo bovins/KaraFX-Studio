@@ -10,6 +10,7 @@ import re
 from . import generate, inspect, PRESETS, THEMES
 from .ass import Document
 from .layout import fonts
+from .motion import tracks
 
 MAX_HISTORY = 80
 FORMAT = 'karafx-project/1'
@@ -26,8 +27,10 @@ class Settings:
     font: str = ''
     layer: int = 0
     hidden: tuple = ()
+    tracks: tuple = ()
 
     def __post_init__(self):
+        object.__setattr__(self,'tracks',tracks(self.tracks))
         if self.preset not in PRESETS or self.mode not in ('syllable','line','character'):
             raise ValueError('无效的特效或分组')
         if type(self.strength) not in (int,float) or not 0<=self.strength<=2:
@@ -92,6 +95,7 @@ class Project:
         self._clean_media = ''
         self.last_action = '已打开'
         self._compiled = {}
+        self._rows = {}
 
     @property
     def dirty(self):
@@ -106,6 +110,12 @@ class Project:
         with self.lock:
             self.selected = self.validate_ids(ids)
 
+    def paired(self, i):
+        """Other styles with identical start and end. Never guess near matches."""
+        row = self.rows[i-1]
+        return [r['id'] for r in self.rows if r['style'] != row['style']
+                and not r['problem'] and (r['start'],r['end']) == (row['start'],row['end'])]
+
     def checked(self,changes,external=False):
         if not isinstance(changes,dict) or not changes:
             raise ValueError('未指定修改')
@@ -114,6 +124,8 @@ class Project:
             if not isinstance(k,(str,int)) or not str(k).isdecimal() or str(int(k))!=str(k):
                 raise ValueError('无效行号')
             i = self.validate_ids([int(k)])[0]
+            if not isinstance(patch,dict):
+                raise ValueError('修改参数应为对象')
             old = self.settings[i]
             if external and ('locked' in patch or old.locked):
                 raise ValueError(f'AI 不可更改锁定状态或锁定行 {i}')
@@ -168,7 +180,8 @@ class Project:
                 face=overrides[i]['font']
                 if face and face.casefold() not in fonts():
                     raise ValueError(f'请重选第 {i} 行的替代字体 {face}')
-            result=generate(self.source,plain=True,output=kind,lines=set(map(int,overrides)),overrides=overrides)
+            result=generate(self.source,plain=True,output=kind,lines=set(map(int,overrides)),overrides=overrides,
+                            _project=self if propose is None else None)
             if propose is None:
                 self._compiled[kind]=result
             return result

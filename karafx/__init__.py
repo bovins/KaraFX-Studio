@@ -1,8 +1,9 @@
 """KaraFX headless API."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from .ass import Document, block, restore
 from .effects import PRESETS, BASIC, THEMES, Context, effect, color
 from .layout import layout
+from .motion import overlay, tracks
 
 __version__ = '0.2.0'
 
@@ -26,19 +27,30 @@ def inspect(doc):
 
 def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
              style=None, lines=None, output='full', accent=None, strength=1.0,
-             overrides=None):
+             overrides=None, _project=None):
     if output not in ('full','effects','clipboard','restore'):
         raise ValueError('输出模式错误')
     if output=='restore':
         return Result(restore(doc),[],0,0)
-    source = Document(doc)
+    source = _project.doc if _project else Document(doc)
     warnings = list(source.warnings)
     generated = {}
     overrides = overrides or {}
+    total = 0
+    has_tracks = any(v.get("tracks") for v in overrides.values())
     for e in source.entries:
         if (lines is not None and e.number not in lines) or (style and e.fields[3]!=style):
             continue
         conf = overrides.get(str(e.number),{})
+        if _project:
+            cached = _project._rows.get(e.number)
+            if cached and cached[0] == conf:
+                generated[e.index] = cached[1]
+                total += len(cached[1])
+                if has_tracks and total>200000:
+                    raise ValueError("动画事件过多，请减少图层")
+                continue
+        extra = tracks(conf.get('tracks', ()))
         name = conf.get('preset',preset)
         if name not in PRESETS:
             raise ValueError('未知特效 '+str(name))
@@ -54,7 +66,7 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
             from .layout import fonts
             if any(c in face for c in '\\{}\r\n,') or face.casefold() not in fonts():
                 raise ValueError('不可用的字体 '+face)
-            e.style = dict(e.style,fontname=face)
+            e = replace(e, style=dict(e.style,fontname=face))
         if not issue and not plain and not any(u.tag for u in e.units):
             issue = '无 K 值，整行处理请启用 --plain'
         if not issue:
@@ -70,6 +82,8 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
         for j,(u,x,y,w,h) in enumerate(objects):
             ctx = Context(e,u,x,y,w,h,j,seed,tint,gain)
             PRESETS[name](ctx)
+            for z, motion in enumerate(extra, 5):
+                overlay(ctx, motion, z)
             for layer in ctx.layers:
                 if layer.z in conf.get('hidden',()):
                     continue
@@ -78,8 +92,13 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
                 if 'layer' in conf:
                     layer.z += int(conf['layer'])
                 events.append(layer.compile(e))
+                total += 1
+                if extra and len(events)>20000 or has_tracks and total>200000:
+                    raise ValueError('动画事件过多，请缩小选区、减少关键帧或使用线性曲线')
         if events:
             generated[e.index] = events
+            if _project:
+                _project._rows[e.number] = (conf, events)
     count = sum(map(len,generated.values()))
     if output=='clipboard':
         return Result(source.nl.join(row for group in generated.values() for row in group),

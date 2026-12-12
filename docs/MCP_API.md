@@ -42,6 +42,14 @@ python -m karafx.mcp examples/sea.ass --media output/sea.mp4 --out output
 |audio_energy|at_ms，最多 10 秒，每 250 ms 返回单声道 RMS dBFS|
 |render_frame|at_ms 与试算配置，返回经 FFmpeg/libass 渲染的 PNG|
 
-三项媒体命令依赖 --media 和本机 FFmpeg。预览以媒体流时间为准。试算不改变 GUI 状态。尚无图形界面共享会话。测试可执行 python tools/check_mcp.py。
+三项媒体命令依赖 --media 和本机 FFmpeg。预览以媒体流时间为准。试算不改变 GUI 状态。桌面共享会话见上文。测试可执行 python tools/check_mcp.py。
 
 [协议与传输](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) · [初始化](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle) · [工具调用](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+
+## 0.3 桌面动画编辑
+
+studio_state 返回 resolution、motion 参数范围、示例和选中行的 paired 同时间异样式行号。studio_plan 与 studio_apply 的 changes 允许使用 [工程格式](PROJECT_FORMAT.md) 中的 tracks。数组按整组替换，保留旧层时先读取再合并，空数组清除自定义层。译文需显式传入目标 ID、enabled 和 mode。示例请求参数如下，实际使用时填入当前 revision。
+
+~~~json
+{"revision":0,"changes":{"1":{"tracks":[{"name":"浮光","phase":"sing","unit":3,"end":120}]},"2":{"enabled":true,"mode":"line","tracks":[{"phase":"enter"}]}}}
+~~~
