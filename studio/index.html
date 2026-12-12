@@ -8,7 +8,7 @@ main{height:calc(100vh - 316px);min-height:465px;display:grid;grid-template-colu
 <header><div class="brand">K</div><strong>KaraFX <span>Studio</span></strong><small class="pill">0.1</small><div id="filename">潮汐通信 · sea.ass</div><div class="sp"></div><button id="import">＋ 导入 ASS</button><input hidden type="file" id="assfile" accept=".ass"><button id="media">载入视频</button><input type="file" id="movie" hidden accept="video/*"><button id="export" class="main">导出字幕　↗</button></header>
 <main>
 <aside><div class="tabs"><button class="on" id="linesTab">歌词</button><button id="libTab">特效库</button></div><div id="leftinfo"></div><div id="list"></div><div class="panel" hidden id="presets"></div></aside>
-<section class="monitor"><div class="bar">画面预览 <small id="res"></small><span class="sp"></span><small>浏览器草稿</small><button class="txt" id="safe">安全框</button></div><div class="stage"><canvas id="canvas" width="1280" height="720"></canvas></div>
+<section class="monitor"><div class="bar">画面预览 <small id="res"></small><span class="sp"></span><small>浏览器草稿</small><button id="proof" class="txt">libass 校样</button><button class="txt" id="safe">安全框</button></div><div class="stage"><canvas id="canvas" width="1280" height="720"></canvas></div>
 <div class="flex" id="transport"><code id="time"></code><span class="sp"></span><button id="prev" title="上一句">⏮</button><button id="play" title="播放或暂停">▶</button><button id="next" title="下一句">⏭</button><button id="loop" title="循环当前句">↻</button><span class="sp"></span><small id="end" class="digits"></small></div></section>
 <aside><div class="bar">特效属性<span class="sp"></span><button class="txt" id="reset">重置</button></div>
 <div class="panel"><div id="cards"></div><select id="fx"></select></div>
@@ -19,6 +19,7 @@ main{height:calc(100vh - 316px);min-height:465px;display:grid;grid-template-colu
 <div class="timeline"><div class="bar">时间轴 <small>音节时长 · ms</small><span class="sp"></span><button id="fit">整曲</button><button id="focus" class="active">当前句</button></div><canvas id="track"></canvas></div>
 <footer class="flex"><i class="dot"></i><span id="notice">就绪</span><span class="sp"></span>Space 播放　·　← → 逐帧　·　↑ ↓ 切句　 |　Python 引擎 0.1</footer>
 <dialog id="output"><h3>导出字幕</h3><select id="format"><option value="full">完整 ASS · 保留可恢复源行</option><option value="effects">仅特效 ASS · 附原样式</option><option value="clipboard">特效行 · 复制到 Aegisub</option><option value="restore">恢复原始 ASS</option></select><p id="log"></p><pre id="code"></pre><div class="flex"><button id="cancel">关闭</button><span class="sp"></span><button class="main" id="save">下载 ASS</button></div></dialog>
+<dialog id="proofBox" style="width:min(1040px,90%)"><div class="flex"><strong>libass 实帧校样</strong><span class="sp"></span><button id="closeProof">关闭</button></div><p id="proofMsg"></p><img id="verified" style="width:100%" alt="当前视频帧与实际 ASS 合成结果" hidden></dialog>
 <video id="video" playsinline hidden></video>
 <script>
 const $=id=>document.getElementById(id), bind=(id,f)=>$(id).onclick=f, token="@@SESSION@@";
@@ -32,6 +33,7 @@ function note(s){$('notice').textContent=s}
 async function request(path,obj){const r=await fetch('/'+path,{method:'POST',headers:{'X-KFX':token,'Content-Type':'application/json'},body:JSON.stringify(obj)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 function setup(d){
  if(!d.lines.length)throw Error('没有可显示的歌词');
+ if(d.lines.length>50000)throw Error('草稿界面最多显示 50000 个原始行，大文件请使用命令行。');
  data=d;rows=d.lines;idx=0;duration=Math.max(...rows.map(x=>x.end))+500;
  $('res').textContent=d.width+' × '+d.height;$('leftinfo').textContent=rows.length+' 行　 /　 '+new Set(rows.map(r=>r.style)).size+' 个样式';
  $('list').replaceChildren();rows.forEach((r,i)=>{let b=document.createElement('button');b.className='line';b.innerHTML='<span></span><small></small><div></div>';b.children[0].textContent=r.style;b.children[1].textContent=pad(r.id)+'　'+stamp(r.start);b.children[2].textContent=r.text;b.onclick=()=>choose(i);$('list').append(b)});
@@ -132,12 +134,28 @@ function animate(now){
  last=now;requestAnimationFrame(animate)
 }
 let lastDraw=0;['pointermove','click','keydown','input','resize'].forEach(ev=>addEventListener(ev,()=>dirty=true));
+function options(kind){
+ let settings={preset:$('fx').value,mode:$('mode').value,plain:$('plain').checked,output:kind,accent:$('color').value.toUpperCase(),strength:+$('gain').value/100};
+ if($('scope').value==='style')settings.style=rows[idx].style;if($('scope').value==='one')settings.lines=[rows[idx].id];
+ return settings
+}
+bind('closeProof',()=>$('proofBox').close());
+bind('proof',async()=>{
+ run(false);$('proofBox').showModal();$('verified').hidden=true;$('proofMsg').textContent='正在用本机 FFmpeg 渲染…';
+ try{
+ let bg=document.createElement('canvas');let aspect=v.readyState>=2?v.videoWidth/v.videoHeight:data.width/data.height;
+ bg.width=aspect>1?1280:Math.max(2,Math.round(1280*aspect));bg.height=aspect>1?Math.max(2,Math.round(1280/aspect)):1280;
+ bg.getContext('2d').drawImage(v.readyState>=2?v:cover,0,0,bg.width,bg.height);
+ let response=await request('proof',{text:source,settings:options('full'),at:Math.round(t),background:bg.toDataURL('image/jpeg',.95).split(',')[1]});
+ $('verified').src='data:image/png;base64,'+response.data;$('verified').hidden=false;
+ $('proofMsg').textContent=stamp(t)+'  ·  '+bg.width+' × '+bg.height+'  ·  '+response.events+' 条生成事件  ·  '+response.warnings.length+' 条提示';
+ }catch(e){$('proofMsg').textContent=e.message}
+});
 let ticket=0;
 async function compile(){
  let id=++ticket,kind=$('format').value;
  $('save').disabled=true;$('log').textContent='正在生成…';$('code').textContent='';$('save').textContent=kind==='clipboard'?'复制字幕行':'下载 ASS';
- let settings={preset:$('fx').value,mode:$('mode').value,plain:$('plain').checked,output:kind,accent:$('color').value.toUpperCase(),strength:+$('gain').value/100};
- if($('scope').value==='style')settings.style=rows[idx].style;if($('scope').value==='one')settings.lines=[rows[idx].id];
+ let settings=options(kind);
  try{
  let result=await request('compile',{text:source,settings});if(id!==ticket)return;rendered=result.text;
  $('log').textContent=(kind==='restore'?'已恢复源稿':result.processed+' 行歌词 · '+result.events+' 条特效事件')+'\n'+result.warnings.join('\n');
