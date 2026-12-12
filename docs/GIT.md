@@ -15,14 +15,14 @@ git log --oneline --graph --all
 
 ~~~powershell
 git push -u origin main
-git push origin v0.1.0
+git push origin v0.2.0
 ~~~
 
 若远端已有独立历史，先按远端默认分支创建集成分支并审阅差异，再选取本地提交。不要强推或自动覆盖远端。例如远端主分支确为 main 时，可先执行以下命令。
 
 ~~~powershell
 git diff --stat origin/main main
-git switch -c integrate/karafx-0.1 origin/main
+git switch -c integrate/karafx-0.2 origin/main
 git log --reverse --oneline main
 ~~~
 

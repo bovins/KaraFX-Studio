@@ -50,12 +50,19 @@ try:
     e.edit({'preset':'glow'})
     assert e.p.settings[1].preset=='stardust'
     e.choose(5)
+    e.seek(e.row['start']+760)
     e.toggle('original')
     wait_until(lambda:not e.preview.pending)
     original=e.preview.last.tobytes()
     e.toggle('original')
     wait_until(lambda:not e.preview.pending)
     assert e.preview.last.tobytes()!=original
+    saved_ff=e.preview.ff
+    e.preview.ff=None
+    e.refresh()
+    wait_until(lambda:not e.preview.pending)
+    assert not e.preview.error
+    e.preview.ff=saved_ff
     e.play(True)
     wait_until(lambda:e.p.at>e.row['start']+450)
     e.play()

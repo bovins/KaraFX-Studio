@@ -109,7 +109,7 @@ def draw(e):
     text(16,B-15,f'选中 {len(e.p.selected)} 行    ·    Ctrl / Shift 多选',11,MUTED)
     # Frame and transport.
     text(L+16,79,'画面监看',13,FG,bold=True)
-    text(L+84,80,'libass   /   24 fps' if e.preview.ff else '无 FFmpeg',11,TEAL if e.preview.ff else RED)
+    text(L+84,80,'libass   /   24 fps' if e.preview.ff else '静音草稿 · 无 FFmpeg',11,TEAL if e.preview.ff else RED)
     button(R-150,66,62,'原稿',lambda:e.toggle('original') if not e.original else None,e.original,ht=26)
     button(R-81,66,66,'特效',lambda:e.toggle('original') if e.original else None,not e.original,ht=26)
     vw=min(R-L-24,int((B-177)*16/9))
@@ -119,14 +119,12 @@ def draw(e):
     frame=e.preview.last
     if frame is None:
         img.paste(cover(vw,vh),(vx,vy))
-        if not e.preview.ff:
-            text((L+R)/2,vy+vh/2,'需要 FFmpeg 才能预览画面',17,FG,'mm')
     else:
         img.paste(frame.resize((vw,vh),Image.Resampling.BILINEAR),(vx,vy))
     if e.preview.pending:
         rect(vx+10,vy+9,vx+95,vy+35,'#1c1d2c',6)
         text(vx+52,vy+22,'正在合成',11,ACC,'mm')
-    text((L+R)/2,B-63,(e.media.name if e.media else '静态底图')+'    ·    '+str(e.p.info['width'])+' × '+str(e.p.info['height']),11,MUTED,'mm',limit=R-L-36)
+    text((L+R)/2,B-63,('简化节奏预览，视频合成需 FFmpeg' if not e.preview.ff else e.media.name if e.media else '静态底图')+'    ·    '+str(e.p.info['width'])+' × '+str(e.p.info['height']),11,MUTED,'mm',limit=R-L-36)
     rect(L+1,B-49,R-1,B)
     text(L+16,B-24,tm(e.p.at),14,ACC)
     mid=(L+R)/2
@@ -194,6 +192,14 @@ def draw(e):
                (lambda k=k:e.layer(k)) if exists else (lambda:None),active and exists,ht=26,size=11)
     if B>y+93:
         text(x,y+79,'主文字固定显示  ·  仅改变当前选区',11,MUTED,limit=rw)
+    if B>y+149:
+        rect(x,y+101,w-16,y+102,LINE)
+        text(x,y+124,'工程统计',12,FG,bold=True)
+        text(w-16,y+124,f'{sum(v.enabled for v in e.p.settings.values())} / {len(e.p.rows)} 行启用',11,TEAL,'rm')
+    if B>y+182:
+        text(x,y+153,'时轴提示',12,FG)
+        text(w-16,y+153,str(len(e.p.info['warnings']))+' 条',11,RED if e.p.info['warnings'] else MUTED,'rm')
+        zone(x,y+139,w-16,y+168,lambda:e.host.info('时轴提示','\\n'.join(e.p.info['warnings'][:16]) or '未发现 K 时长异常'))
     # Timed tracks.
     rect(0,B+1,w,h-28)
     section(17,B+23,'时间轴')

@@ -1,3 +1,5 @@
+无 FFmpeg 时点击播放仍可计时，通过简化底图预览，不解码视频。
+
 # 桌面工作区 0.2
 KaraFX.cmd 启动 desktop.py。两种原生窗口共用 Pillow 工作区、Editor 命令和同一工程对象。Qt 可使用 PySide6，PyQt5 为兼容路径。免安装版使用随包 CPython 和 Tcl/Tk，既不启动网页也不绑定端口。AI 会话由用户另行开启。旧版网页可通过 launch.py 单独启动，仍是旧版单次编译模式。
 

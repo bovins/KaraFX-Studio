@@ -99,6 +99,14 @@ class Preview:
         audio=tmp/f'{gen}.wav'
         proc=None
         try:
+            if not self.ff:
+                from .draft import draft
+                for n in range(max(1,round((end-start)*FPS/1000)) if play else 1):
+                    if gen!=self.generation:
+                        return
+                    self._put(gen,q,(n,draft(project,start+round(n*1000/FPS),size,original),None))
+                self._put(gen,q,('end',None,None))
+                return
             doc=project.source if original else project.compile().text
             if gen!=self.generation:
                 return
@@ -106,12 +114,12 @@ class Preview:
             width,height=size
             length=max(.05,(end-start)/1000)
             common=[self.ff,'-v','error','-nostdin','-protocol_whitelist','file']
-            if media:
+            if media and media.suffix.lower() not in ('.mp3','.wav','.m4a','.flac'):
                 inp=common+['-ss',str(start/1000),'-i',str(media)]
             else:
                 inp=common+['-loop','1','-framerate',str(FPS),'-i',str(COVER)]
             if play and media and not muted and os.name=='nt':
-                cmd=inp+['-t',str(length),'-vn','-ac','2','-ar','44100','-c:a','pcm_s16le',audio.name]
+                cmd=common+['-ss',str(start/1000),'-i',str(media),'-t',str(length),'-vn','-ac','2','-ar','44100','-c:a','pcm_s16le',audio.name]
                 with sp.Popen(cmd,cwd=tmp,stdout=sp.DEVNULL,stderr=sp.DEVNULL,creationflags=FLAGS) as p:
                     self.workers.append(p)
                     try:
@@ -157,11 +165,6 @@ class Preview:
         if self.job and time.monotonic()>=self.job[0]:
             args=self.job[1]
             self.job=None
-            if not self.ff:
-                self.pending=False
-                self.playing=False
-                self.error='请安装含 libass 的 FFmpeg，导出字幕仍可使用'
-                return None,None,False
             for old in Path(self.temp.name).glob('*.wav'):
                 try:
                     old.unlink()

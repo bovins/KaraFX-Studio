@@ -308,6 +308,11 @@ class Editor:
         self.preview.request(self.p,self.media,(960,540),self.p.at,stop,self.muted,self.original,0 if play else .09)
 
     def play(self,single=False):
+        if self.loop and (self.row['end']<=self.row['start'] or self.video_length and self.row['start']>=self.video_length):
+            self.preview.stop()
+            self.msg='无法循环：行时轴无效或晚于视频结束'
+            self.redraw=True
+            return
         if self.preview.playing and not single:
             self.preview.stop()
             self.redraw=True
