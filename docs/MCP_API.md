@@ -1,3 +1,17 @@
+## 桌面会话 · 0.2
+
+在桌面点 AI 连接，选择只读试算或允许编辑，指定本机私有的 .kfxsession 临时文件。然后在本机 MCP 客户端启动以下命令（调整路径）。
+~~~powershell
+D:\KaraFX-Studio\runtime\python.exe -m karafx.mcp --session D:\Private\editing.kfxsession
+~~~
+该文件为一次性本机访问凭证。不要分享、提交或放到同步目录。连接会把歌词和选区提供给外部客户端，其模型能否使用这些信息取决于客户端隐私设置。点击断开、更换工程或关闭软件使连接失效。异常退出后请移除残留凭证。无需连接模型就能使用完整编辑器。
+
+- studio_state 读取 revision、selected、at、settings、lines 和 presets。
+- studio_plan 根据具体 revision 和 changes 试算。示例参数为 {"revision":0,"changes":{"1":{"preset":"stardust","strength":1.2},"3":{"preset":"space"}}}。
+- studio_apply 使用相同结构，需明确开启写权限，整批只产生一个撤销步骤。不允许解锁、写入磁盘或读取视频。版本过期自动拒绝，重新读取后再提案。
+
+会话模式与以下文件模式互斥；文件模式仍支持 7 个工具。
+
 # 实验性 MCP stdio
 运行入口为 Python 模块 karafx.mcp，协议 2025-06-18，UTF-8 JSON-RPC 每行一条。支持 initialize、ping、tools/list 与 tools/call。仅在本地可信客户端中注册。外部客户端可能把工具结果传给其模型供应商，请先确认隐私配置。
 

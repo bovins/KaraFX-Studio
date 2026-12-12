@@ -74,6 +74,9 @@ def media_result(video,at,action,doc=None):
 
 
 def invoke(args,name,params):
+    if getattr(args,'session',None):
+        from .session import remote
+        return remote(args.session,name,params)
     spec = next((x for x in TOOLS if x['name']==name),None)
     if not spec or not isinstance(params,dict) or set(params)-set(spec['inputSchema']['properties']):
         raise ValueError('Unknown tool or option')
@@ -104,11 +107,21 @@ def invoke(args,name,params):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('source',type=Path)
+    p.add_argument('source',type=Path,nargs='?')
+    p.add_argument('--session',type=Path)
     p.add_argument('--media',type=Path)
     p.add_argument('--out',type=Path)
     args = p.parse_args()
-    args.doc = args.source.read_bytes().decode('utf8')
+    if args.session:
+        if args.source or args.media or args.out:
+            p.error('--session must be used alone')
+        from .session import LIVE
+        catalog=LIVE
+    else:
+        if not args.source:
+            p.error('Supply an ASS file or --session')
+        args.doc = args.source.read_bytes().decode('utf8')
+        catalog=TOOLS
     if args.media:
         args.media = args.media.resolve(strict=True)
         if args.media.suffix.lower() not in ('.mp4','.mov','.mkv','.webm','.wav','.mp3','.flac','.m4a'):
@@ -133,7 +146,7 @@ def main():
             elif method=='ping':
                 answer['result']={}
             elif method=='tools/list':
-                answer['result']={'tools':TOOLS}
+                answer['result']={'tools':catalog}
             elif method=='tools/call':
                 params = req['params']
                 try:
