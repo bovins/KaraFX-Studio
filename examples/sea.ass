@@ -1,0 +1,22 @@
+[Script Info]
+Title: 潮汐通信 / Letters from the tide
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: JP,MS Mincho,64,&H00FCFCFF,&H00F6EAC4,&H502A1C10,&H98502112,0,0,0,0,100,100,5,0,1,0.8,1,5,60,60,0,1
+Style: CN,Microsoft YaHei,30,&H13FFFDF2,&H005ECFFF,&H70443322,&H80442A1A,0,0,0,0,100,100,4,0,1,0.6,0,2,50,50,274,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:04.30,JP,,0,0,0,,{\k45}風{\k30}が{\k55}青{\k40}い{\k50}頁{\k35}を{\k50}め{\k30}く{\k45}る
+Dialogue: 0,0:00:00.50,0:00:04.30,CN,,0,0,0,,风翻开了蓝色的书页
+Dialogue: 0,0:00:04.55,0:00:08.30,JP,,0,0,0,,{\k45}波{\k40}の{\k60}間{\k30}に{\k50}星{\k30}が{\k45}灯{\k35}る{\k40}よ
+Dialogue: 0,0:00:04.55,0:00:08.30,CN,,0,0,0,,星星在浪花之间亮起
+Dialogue: 0,0:00:08.55,0:00:12.50,JP,,0,0,0,,{\k40}明{\k35}日{\k30}を{\k55}海{\k30}に{\k55}預{\k40}け{\k45}よ{\k65}う
+Dialogue: 0,0:00:08.55,0:00:12.50,CN,,0,0,0,,把明天寄存在海里

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ass -text
+*.mp4 binary

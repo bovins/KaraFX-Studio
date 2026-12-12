@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>KaraFX Studio · 潮汐通信</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101115;color:#edecf4;font:13px "Segoe UI","Microsoft YaHei",sans-serif;--line:#33343c;--muted:#a1a2b0;--violet:#aa9aff;--p:#1b1c22;color-scheme:dark;min-width:1024px}button,input,select{font:inherit;color:inherit}button,select,.field{cursor:pointer;border:1px solid #3b3b46;background:#292a32;border-radius:6px;padding:8px 12px}button:hover,select:hover{background:#363741}button:disabled{opacity:.45}input{accent-color:#ac98ff}button.main{background:#b7a6ff;border-color:transparent;color:#17142c;font-weight:650}button.main:hover{background:#cdbfff}header,.flex,.bar{display:flex;align-items:center;gap:10px}header{height:60px;padding:0 20px;background:#191a20;border-bottom:1px solid var(--line)}header strong{font-size:17px;letter-spacing:-.4px}header strong span{font-weight:400;color:#bdbbc9}.brand{width:31px;height:31px;border-radius:9px;background:linear-gradient(130deg,#d6c8ff,#8171f8);display:grid;place-content:center;color:#181527;font:bold italic 21px Georgia}.sp{flex:1}small,.sub{color:var(--muted);font-size:11px}#filename{max-width:26vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dad9e1;margin-left:12px;padding-left:22px;border-left:1px solid #41424b}.bar{padding:0 16px;height:44px;font-weight:600;border-bottom:1px solid var(--line)}.bar small{font-weight:400}.pill{color:#b2a3ff;font:11px Consolas;background:#302c45;padding:4px 7px;border-radius:4px}
+main{height:calc(100vh - 316px);min-height:465px;display:grid;grid-template-columns:clamp(234px,21vw,338px) 1fr clamp(254px,21vw,324px);gap:1px;background:#36363d}aside,section{background:var(--p);min-width:0;overflow:auto}aside{scrollbar-width:thin}.tabs{display:flex;gap:23px;padding:0 16px;border-bottom:1px solid var(--line)}.tabs button{padding:0;height:44px;border:0;border-radius:0;background:none;font-weight:600;color:#a5a6b4}.tabs .on{color:#c8bbff;border-bottom:2px solid #aa97ff}.line{display:block;background:none;text-align:left;border:0;border-radius:0;border-left:3px solid transparent;padding:14px 15px;width:100%}.line+.line{border-top:1px solid #2e2e37}.line.on{background:#302d42;border-left-color:#b2a0ff}.line div{margin-top:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}.line small{font:11px Consolas;color:#b0afc0}.line span{float:right;font:11px Consolas;color:#b8abfb}.line.off{color:#b8b9c3}.line.off span{color:#90919c}#leftinfo{padding:15px;color:#a8a8b6;font-size:12px}.monitor{display:flex;flex-direction:column;background:#14151a;overflow:hidden}.monitor .bar{background:#1b1c22}.stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;padding:14px}.stage canvas{position:absolute;max-width:calc(100% - 28px);max-height:calc(100% - 20px);aspect-ratio:16/9;object-fit:contain;box-shadow:0 5px 14px #0004}#transport{justify-content:center;height:54px;padding:0 16px;background:#191a20;border-top:1px solid #2c2d36}#transport button{border:0;background:none;padding:8px 10px;font-size:16px}#transport button:hover{color:#bba9ff}#transport #play{background:#ededf4;color:#20202a;border-radius:100%;width:33px;height:33px;padding:0}#transport .on{color:#aa94fa}code,.digits{font:12px Consolas,monospace;color:#c7bdff}
+.panel{padding:15px 16px;border-bottom:1px solid var(--line)}.panel label{display:flex;align-items:center;margin-bottom:10px;gap:8px;font-size:12px;color:#c4c4d0}.panel label:last-child{margin-bottom:0}.panel select{width:100%;padding:7px 8px}.panel input[type=range]{width:100%;margin:5px 0 12px;height:4px}.panel input[type=color]{width:30px;padding:0;height:21px;border:none;background:none}.panel h4{margin:0 0 14px;font-size:13px}.panel p{color:#9697a6;font-size:12px;line-height:1.6;margin-bottom:0}.card{position:relative;overflow:hidden;background:linear-gradient(120deg,#1d364e,#326182);text-align:left;border:1px solid #515260;border-radius:7px;display:block;width:100%;padding:13px 15px;margin-bottom:7px}.card b{font:18px "MS Mincho",serif;letter-spacing:3px}.card small{display:block;color:#dddfea;font:10px Consolas;letter-spacing:1px;margin-top:4px}.card:after{content:"✦  ·   ✧";position:absolute;right:10%;top:25%;font-size:22px;color:#e6f8ff99}.card:nth-child(2){background:linear-gradient(120deg,#302650,#544d89)}.card:nth-child(3){background:linear-gradient(120deg,#33363b,#5f5851)}.card.on{border-color:#d3cbff;box-shadow:inset 0 0 0 1px #b4a4ff}.card:hover:after{animation:glint 1.5s infinite}@keyframes glint{50%{transform:translate(-14px,1px) scale(1.2);color:white}}
+.timeline{background:#1b1c22;height:226px;border-top:1px solid var(--line)}.timeline .bar{height:41px}.timeline .bar button{padding:4px 9px;font-size:12px}#track{width:100%;height:182px;cursor:crosshair;display:block}footer{height:30px;padding:0 15px;color:#aaaabc;background:#17181d;border-top:1px solid var(--line);font-size:11px}#notice{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dot{width:6px;height:6px;border-radius:50%;background:#70deb9}dialog{width:min(520px,90%);border:1px solid #484755;background:#21222b;color:white;border-radius:13px;padding:22px}dialog::backdrop{background:#08080eb5}dialog h3{margin:0 0 16px}dialog select{width:100%}#log{white-space:pre-wrap;max-height:180px;overflow:auto;font-size:12px;color:#c5c6d1;line-height:1.8}#code{background:#13141a;color:#d0c1ff;white-space:pre-wrap;word-break:break-all;font:12px/1.5 Consolas;max-height:160px;overflow:auto;padding:10px}.txt{padding:6px 10px;font-size:12px}.active{color:#bba6ff}#presets .card{margin-top:8px}
+</style>
+<header><div class="brand">K</div><strong>KaraFX <span>Studio</span></strong><small class="pill">0.1</small><div id="filename">潮汐通信 · sea.ass</div><div class="sp"></div><button id="workspace">工作区</button><button id="import">＋ 导入 ASS</button><input hidden type="file" id="assfile" accept=".ass"><button id="media">载入视频</button><input type="file" id="movie" hidden accept="video/*"><button id="export" class="main">导出字幕　↗</button></header>
+<main>
+<aside><div class="tabs"><button class="on" id="linesTab">歌词</button><button id="libTab">特效库</button></div><div id="leftinfo"></div><div id="list"></div><div class="panel" hidden id="presets"></div></aside>
+<section class="monitor"><div class="bar">画面预览 <small id="res"></small><span class="sp"></span><small>浏览器草稿</small><button id="proof" class="txt">libass 校样</button><button class="txt" id="safe">安全框</button></div><div class="stage"><canvas id="canvas" width="1280" height="720"></canvas></div>
+<div class="flex" id="transport"><code id="time"></code><span class="sp"></span><button id="prev" title="上一句">⏮</button><button id="play" title="播放或暂停">▶</button><button id="next" title="下一句">⏭</button><button id="loop" title="循环当前句">↻</button><span class="sp"></span><small id="end" class="digits"></small></div></section>
+<aside><div class="bar">特效属性<span class="sp"></span><button class="txt" id="reset">重置</button></div>
+<div class="panel"><div id="cards"></div><select id="fx"></select></div>
+<div class="panel"><label>分组方式</label><select id="mode"><option value="syllable">按 K 音节</option><option value="character">逐字均分音节</option><option value="line">整行</option></select>
+<label style="margin-top:15px">动效强度<span class="sp"></span><code id="amount"></code></label><input type="range" id="gain" min="0" max="200" value="100">
+<label>强调色<span class="sp"></span><code id="hex"></code><input type="color" id="color" value="#89edff"></label></div>
+<div class="panel"><label>应用范围</label><select id="scope"><option value="all">所有可处理歌词</option><option value="style">与选中行同样式</option><option value="one">仅选中行</option></select><label style="margin-top:12px"><input type="checkbox" id="plain">包含无 K 值的整行歌词</label><p id="hint"></p></div></aside></main>
+<div class="timeline"><div class="bar">时间轴 <small>音节时长 · ms</small><span class="sp"></span><button id="fit">整曲</button><button id="focus" class="active">当前句</button></div><canvas id="track"></canvas></div>
+<footer class="flex"><i class="dot"></i><span id="notice">就绪</span><span class="sp"></span>Space 播放　·　← → 逐帧　·　↑ ↓ 切句　 |　Python 引擎 0.1</footer>
+<dialog id="output"><h3>导出字幕</h3><select id="format"><option value="full">完整 ASS · 保留可恢复源行</option><option value="effects">仅特效 ASS · 附原样式</option><option value="clipboard">特效行 · 复制到 Aegisub</option><option value="restore">恢复原始 ASS</option></select><p id="log"></p><pre id="code"></pre><div class="flex"><button id="cancel">关闭</button><span class="sp"></span><button class="main" id="save">下载 ASS</button></div></dialog>
+<dialog id="proofBox" style="width:min(1040px,90%)"><div class="flex"><strong>libass 实帧校样</strong><span class="sp"></span><button id="closeProof">关闭</button></div><p id="proofMsg"></p><img id="verified" style="width:100%" alt="当前视频帧与实际 ASS 合成结果" hidden></dialog>
+<video id="video" playsinline hidden></video>
+<script>
+const $=id=>document.getElementById(id), bind=(id,f)=>$(id).onclick=f, token="@@SESSION@@";
+let source=@@ASS@@;
+const names={summer:'夏風',stardust:'星屑',space:'余白',fade:'淡入淡出',rise:'逐字上浮',slide:'侧滑',zoom:'缩放入场',spin:'旋转入场',blur:'失焦渐显',pulse:'重音弹跳',tint:'演唱变色',glow:'柔光',sweep:'渐进填充',drift:'随风退场'},colors={summer:'#89edff',stardust:'#b6abff',space:'#ffd597'};
+const cover=new Image(),v=$('video'),c=$('canvas').getContext('2d'),tr=$('track'),tc=tr.getContext('2d');
+cover.src='twilight.jpg';
+let data,rows=[],t=1850,idx=0,running=false,loop=false,focus=true,last=0,rendered,filename='sea',duration=13000,safe=false;
+const pad=x=>String(x).padStart(2,'0'),stamp=x=>pad(Math.floor(x/60000))+':'+pad(Math.floor(x/1000)%60)+'.'+pad(Math.floor(x/10)%100);
+function note(s){$('notice').textContent=s}
+async function request(path,obj){const r=await fetch('/'+path,{method:'POST',headers:{'X-KFX':token,'Content-Type':'application/json'},body:JSON.stringify(obj)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+function setup(d){
+ if(!d.lines.length)throw Error('没有可显示的歌词');
+ if(d.lines.length>50000)throw Error('草稿界面最多显示 50000 个原始行，大文件请使用命令行。');
+ data=d;rows=d.lines;idx=0;duration=Math.max(...rows.map(x=>x.end))+500;
+ $('res').textContent=d.width+' × '+d.height;$('leftinfo').textContent=rows.length+' 行　 /　 '+new Set(rows.map(r=>r.style)).size+' 个样式';
+ $('list').replaceChildren();rows.forEach((r,i)=>{let b=document.createElement('button');b.className='line';b.innerHTML='<span></span><small></small><div></div>';b.children[0].textContent=r.style;b.children[1].textContent=pad(r.id)+'　'+stamp(r.start);b.children[2].textContent=r.text;b.onclick=()=>choose(i);$('list').append(b)});
+ choose(0);note('按原始 K 值读取　·　'+d.lines.length+' 行　·　'+d.warnings.length+' 条时间提示')
+}
+function choose(i,seek=true){
+ idx=Math.min(rows.length-1,Math.max(0,i));const r=rows[idx];if(!r)return;
+ [...$('list').children].forEach((b,j)=>b.className='line'+(idx===j?' on':'')+(applies(rows[j])?'':' off'));
+ $('hint').textContent=r.problem||('第 '+r.id+' 行 · '+r.units.length+' 个单元 · '+(r.end-r.start)+' ms');
+ if(seek) jump(r.start+Math.min(250,(r.end-r.start)/2));
+}
+function applies(r){return !r.problem&&($('plain').checked||r.units.some(u=>u.tag))&&($('scope').value==='all'||($('scope').value==='one'?r.id===rows[idx].id:r.style===rows[idx].style))}
+function jump(x){t=Math.max(0,Math.min(duration,x));if(v.readyState)v.currentTime=t/1000}
+function run(b){running=b;$('play').textContent=b?'Ⅱ':'▶';if(v.readyState){if(b)v.play().catch(e=>note(e.message));else v.pause()}}
+function preset(n){$('fx').value=n;$('color').value=colors[n]||'#89edff';update()}
+function update(){let n=$('fx').value;$('hex').textContent=$('color').value.toUpperCase();$('amount').textContent=$('gain').value+'%';document.querySelectorAll('.card').forEach(b=>b.classList.toggle('on',b.dataset.key===n));choose(idx,false)}
+for(const [k,n] of Object.entries(names)){
+ $('fx').add(new Option(n,k));let b=document.createElement('button');b.className='card';b.dataset.key=k;b.innerHTML='<b>'+n+'</b><small>'+k.toUpperCase()+'</small>';b.onclick=()=>preset(k);$('presets').append(b);
+ if(colors[k]){const a=b.cloneNode(true);a.onclick=b.onclick;$('cards').append(a)}
+}
+function tabs(lib){$('list').hidden=$('leftinfo').hidden=lib;$('presets').hidden=!lib;$('libTab').classList.toggle('on',lib);$('linesTab').classList.toggle('on',!lib)}
+bind('linesTab',()=>tabs(false));bind('libTab',()=>tabs(true));bind('prev',()=>choose(idx-1));bind('next',()=>choose(idx+1));bind('loop',()=>{$('loop').classList.toggle('on',loop=!loop)});bind('safe',()=>{$('safe').classList.toggle('active',safe=!safe)});
+bind('play',()=>{if(t>=duration)jump(0);run(!running)});bind('reset',()=>{$('gain').value=100;$('mode').selectedIndex=0;$('scope').selectedIndex=0;$('plain').checked=false;preset('summer')});
+$('fx').onchange=()=>preset($('fx').value);for(let id of ['gain','color','scope','plain','mode'])$(id).oninput=update;
+bind('import',()=>$('assfile').click());$('assfile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;run(false);let text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer());setup(await request('inspect',{text}));source=text;filename=f.name.replace(/\.ass$/i,'');$('filename').textContent=f.name}catch(ex){alert(ex.message)}finally{e.target.value=''}};
+bind('media',()=>$('movie').click());$('movie').onchange=e=>{let f=e.target.files[0];if(f){run(false);if(v.src)URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(f);v.onloadeddata=()=>jump(t);v.onerror=()=>note('浏览器无法解码该视频')}};v.onended=()=>run(false);
+function zoom(b){focus=b;$('fit').classList.toggle('active',!b);$('focus').classList.toggle('active',b)}
+bind('fit',()=>zoom(false));bind('focus',()=>zoom(true));
+function span(){let r=rows[idx];return focus?[Math.max(0,r.start-280),r.end+280]:[0,duration]}
+function scrub(e){let [a,b]=span(),w=tr.clientWidth;jump(a+(e.offsetX-105)/(w-130)*(b-a))}
+tr.onpointerdown=e=>{tr.setPointerCapture(e.pointerId);scrub(e)};tr.onpointermove=e=>{if(e.buttons===1)scrub(e)};
+onkeydown=e=>{if($('lab').open||$('output').open||['SELECT','INPUT'].includes(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();$('play').click()}if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();choose(idx+(e.key==='ArrowUp'?-1:1))}if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();run(false);jump(t+(e.key==='ArrowLeft'?-1:1)*1000/24)}};
+function track(){
+ const ratio=window.devicePixelRatio||1,w=tr.clientWidth,h=tr.clientHeight;
+ if(tr.width!==Math.round(w*ratio)||tr.height!==Math.round(h*ratio)){tr.width=w*ratio;tr.height=h*ratio}
+ let [a,b]=span(),x=s=>105+(w-130)*(s-a)/(b-a);tc.setTransform(ratio,0,0,ratio,0,0);tc.clearRect(0,0,w,h);
+ tc.font='11px Consolas';let step=Math.max(500,Math.ceil((b-a)/10/500)*500);
+ for(let n=Math.ceil(a/step)*step;n<b;n+=step){tc.fillStyle='#9294a5';tc.fillText(stamp(n),x(n)+4,17);tc.fillStyle='#32333c';tc.fillRect(x(n),23,1,160)}
+ function rect(start,end,y,h,fill,label,sub){
+   let left=Math.max(x(start),105),width=Math.min(x(end),w-25)-left-2;if(width<1)return;
+   tc.fillStyle=fill;tc.beginPath();tc.roundRect(left,y,width,h,Math.min(5,width/2));tc.fill();
+   tc.save();tc.beginPath();tc.rect(left,y,width,h);tc.clip();tc.fillStyle='#efecff';tc.font='13px "Microsoft YaHei"';tc.fillText(label,left+9,y+20);if(sub){tc.fillStyle='#ddd8f0';tc.font='11px Consolas';tc.fillText(sub,left+9,y+h-8)}tc.restore()
+ }
+ tc.font='12px "Microsoft YaHei"';tc.fillStyle='#b6b6c4';['歌词','K 音节','特效'].forEach((s,i)=>tc.fillText(s,20,[54,105,157][i]));
+ let r=rows[idx];
+ for(let line of rows){
+    if(line.start>=b||line.end<=a||line.style!==r.style)continue;
+    rect(line.start,line.end,32,32,line.id===r.id?'#48416a':'#373541',line.text);
+    for(let u of line.units)rect(u.start,u.end,72,55,u.start<=t&&u.end>t?'#7860c6':'#443967',u.text,(u.end-u.start)+'ms');
+    if(applies(line))rect(line.start,line.end,136,32,'#214f54','✦   '+names[$('fx').value])
+ }
+ if(t>=a&&t<=b){tc.fillStyle='#fd7a91';tc.fillRect(x(t),17,1.4,h);tc.beginPath();tc.moveTo(x(t)-6,2);tc.lineTo(x(t)+6,2);tc.lineTo(x(t)+6,13);tc.lineTo(x(t),19);tc.lineTo(x(t)-6,13);tc.fill()}
+}
+const clamp=x=>Math.min(1,Math.max(0,x));
+function draw(){
+ c.fillStyle='#0d1426';c.fillRect(0,0,1280,720);if(v.readyState>=2)c.drawImage(v,0,0,1280,720);else if(cover.complete&&cover.naturalWidth)c.drawImage(cover,0,0);
+ if(safe){c.strokeStyle='#ffffff88';c.strokeRect(64,36,1152,648)}
+ const visible=rows.filter(r=>r.start<=t&&r.end>t);
+ visible.forEach((r,k)=>{
+   let fx=applies(r)?$('fx').value:'',s=+$('gain').value/100,accent=$('color').value;
+   let font=k?28:Math.min(64,1000/Math.max(1,[...r.text].length));
+   c.font=font+'px "MS Mincho","Microsoft YaHei",serif';c.textAlign='center';c.textBaseline='middle';
+   let units=r.units.length?r.units:[{text:r.text,start:r.start,end:r.end}];
+   if(fx&&$('mode').value==='line')units=[{text:r.text,start:r.start,end:r.end}];
+   if(fx&&$('mode').value==='character')units=units.flatMap(u=>[...u.text].map((text,i,l)=>({text,start:u.start+(u.end-u.start)*i/l.length,end:u.start+(u.end-u.start)*(i+1)/l.length})));
+   let widths=units.map(u=>c.measureText(u.text).width+5),x=(1280-widths.reduce((a,b)=>a+b,0))/2;
+   units.forEach((u,j)=>{
+     let w=widths[j],pop=clamp((t-r.start-Math.min(j*36,(r.end-r.start)*.2))/340),tail=clamp((r.end-t)/260);
+     let active=t>=u.start&&t<u.end,rate=clamp((t-u.start)/Math.max(1,u.end-u.start)),q=Math.sin(Math.PI*rate);
+     c.save();c.translate(x+w/2,360+k*70);x+=w;
+     if(fx)c.globalAlpha=Math.min(pop,tail);
+     if(['summer','rise'].includes(fx))c.translate(0,(1-pop)*16*s);
+     if(fx==='slide')c.translate((pop-1)*30*s,0);
+     if(fx==='spin')c.rotate((pop-1)*.45*s);
+     if(fx==='zoom')c.scale(.8+.2*pop,.8+.2*pop);
+     if(fx==='blur')c.filter='blur('+((1-pop)*6*s)+'px)';
+     if(fx==='drift')c.translate(25*(1-tail)*s,-10*(1-tail)*s);
+     if(['pulse','stardust'].includes(fx)){let z=1+q*.12*s;c.scale(z,z)}
+     c.shadowBlur=fx==='summer'?10*s:4;c.shadowColor=fx==='summer'?accent:'#151a33';c.fillStyle='#fff';
+     if(active&&['glow','stardust','tint','space'].includes(fx)){c.fillStyle=accent;c.shadowColor=accent;c.shadowBlur=12*s}
+     c.fillText(u.text,0,0);
+     if(active&&['summer','sweep'].includes(fx)){c.beginPath();c.rect(-w/2,-font,w*rate,2*font);c.clip();c.fillStyle=accent;c.fillText(u.text,0,0)}
+     if(fx==='stardust'&&t>u.start&&t<u.start+760){let p=(t-u.start)/760;c.globalAlpha=1-p;c.font='16px serif';for(let i=0;i<6*s;i++)c.fillText('✦',Math.cos(i*2.4)*(34+p*32),Math.sin(i*2.4)*(22+p*33)-p*40)}
+     c.restore()
+   })
+ })
+}
+let dirty=true;
+function animate(now){
+ if(rows.length){
+  if(running){t=v.readyState>=2?v.currentTime*1000:t+Math.min(150,now-last);
+    if(loop&&t>=rows[idx].end)jump(rows[idx].start);
+    else if(t>=duration){run(false);jump(duration)}
+    if(!loop&&focus&&$('scope').value==='all'&&t>rows[idx].end){let n=rows.findIndex(r=>r.style===rows[idx].style&&r.start<=t&&r.end>t);if(n>=0)choose(n,false)}
+  }
+  if(running||dirty||now-lastDraw>250){draw();track();$('time').textContent=stamp(t);$('end').textContent=stamp(duration);dirty=false;lastDraw=now}
+ }
+ last=now;requestAnimationFrame(animate)
+}
+let lastDraw=0;['pointermove','click','keydown','input','resize'].forEach(ev=>addEventListener(ev,()=>dirty=true));
+function options(kind){
+ let settings={preset:$('fx').value,mode:$('mode').value,plain:$('plain').checked,output:kind,accent:$('color').value.toUpperCase(),strength:+$('gain').value/100};
+ if($('scope').value==='style')settings.style=rows[idx].style;if($('scope').value==='one')settings.lines=[rows[idx].id];
+ return settings
+}
+bind('closeProof',()=>$('proofBox').close());
+bind('proof',async()=>{
+ run(false);$('proofBox').showModal();$('verified').hidden=true;$('proofMsg').textContent='正在用本机 FFmpeg 渲染…';
+ try{
+ let bg=document.createElement('canvas');let aspect=v.readyState>=2?v.videoWidth/v.videoHeight:data.width/data.height;
+ bg.width=aspect>1?1280:Math.max(2,Math.round(1280*aspect));bg.height=aspect>1?Math.max(2,Math.round(1280/aspect)):1280;
+ bg.getContext('2d').drawImage(v.readyState>=2?v:cover,0,0,bg.width,bg.height);
+ let response=await request('proof',{text:source,settings:options('full'),at:Math.round(t),background:bg.toDataURL('image/jpeg',.95).split(',')[1]});
+ $('verified').src='data:image/png;base64,'+response.data;$('verified').hidden=false;
+ $('proofMsg').textContent=stamp(t)+'  ·  '+bg.width+' × '+bg.height+'  ·  '+response.events+' 条生成事件  ·  '+response.warnings.length+' 条提示';
+ }catch(e){$('proofMsg').textContent=e.message}
+});
+let ticket=0;
+async function compile(){
+ let id=++ticket,kind=$('format').value;
+ $('save').disabled=true;$('log').textContent='正在生成…';$('code').textContent='';$('save').textContent=kind==='clipboard'?'复制字幕行':'下载 ASS';
+ let settings=options(kind);
+ try{
+ let result=await request('compile',{text:source,settings});if(id!==ticket)return;rendered=result.text;
+ $('log').textContent=(kind==='restore'?'已恢复源稿':result.processed+' 行歌词 · '+result.events+' 条特效事件')+'\n'+result.warnings.join('\n');
+ $('code').textContent=rendered.split(/\r?\n/).filter(l=>l.startsWith('Dialogue:')).slice(0,4).join('\n');
+ $('save').disabled=kind!=='restore'&&!result.processed
+ }catch(ex){$('log').textContent=ex.message}
+}
+bind('export',()=>{run(false);$('output').showModal();compile()});$('format').onchange=compile;bind('cancel',()=>$('output').close());
+bind('save',async()=>{if($('format').value==='clipboard'){try{await navigator.clipboard.writeText(rendered);note('已复制，可在 Aegisub 中粘贴')}catch(e){$('log').textContent=e.message;return}}else{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rendered],{type:'text/plain;charset=utf-8'}));a.download=filename+'-'+$('fx').value+'-'+$('format').value+'.ass';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);note('已请求下载 '+a.download)}$('output').close()});
+request('inspect',{text:source}).then(d=>{setup(d);preset('summer');jump(1850);requestAnimationFrame(animate)}).catch(e=>note('请从 KaraFX.cmd 启动：'+e.message))
+</script><dialog id="lab" style="width:min(880px,92vw);background:#191a20;padding:0">
+<style>
+#lab section{padding:24px;min-height:337px;background:#15161c}#lab h2{margin:0 0 8px;font-size:20px}#lab p{color:#abaab8;line-height:1.7}#lab nav{padding:15px 20px}#lab article{background:#23242d;border-radius:9px;padding:15px;border:1px solid #3c3d49;flex:1}#lab textarea{display:block;width:100%;margin:12px 0;padding:12px;background:#121319;border:1px solid #383946;color:#ebe9f7;font:inherit;resize:vertical;border-radius:6px}#lab small{display:block;margin:8px 0}#lab .flow{display:flex;gap:24px;align-items:center;padding:44px 18px;background:radial-gradient(#353746 1px, transparent 1px) 0 0/16px 16px;border-radius:6px}#lab .node{flex:1;position:relative;padding:0;text-align:left;overflow:visible}#lab .node b{display:block;padding:10px;background:#473c68;border-radius:5px 5px 0 0}#lab .node span{display:block;padding:12px}#lab .node:not(:last-child):after{position:absolute;left:100%;top:50%;content:"";height:2px;width:26px;background:#9680ee}#lab .node.active{border-color:#b79dff}
+</style>
+<nav class="flex"><b>工作区</b><button id="homeBtn">开始</button><button id="curveBtn">曲线</button><button id="nodeBtn">节点</button><button id="aiBtn">AI Director</button><span class="sp"></span><button id="labClose">关闭</button></nav>
+<section id="homeView"><h2>从一行歌词开始</h2><p>从 Aegisub 导入带 K 值的字幕，或打开内置双语样片。</p><div class="flex"><article><h3>快速制作</h3><p>选择一套预设，直接生成整首歌的特效行。</p><button id="quick" class="main">浏览预设</button></article><article><h3>潮汐通信</h3><p>13 秒 · 日中双语 · 三个测试段落</p><button id="sample">还原内置示例</button></article><article><h3>本地项目</h3><p>UTF-8 ASS · 标准 v4+ · 脚本分辨率</p><button id="newAss">导入 ASS</button></article></div></section>
+<section hidden id="curveView"><h2>入场曲线 <span class="pill">交互演示</span></h2><p>拖动两个控制点观察上浮速度。此处修改暂不写入 ASS。</p><div class="flex">
+<svg id="graph" width="440" height="222" viewBox="0 0 440 222" style="background:#22232b;border-radius:9px;touch-action:none">
+<path stroke="#3f414a" d="M30 20V202H410V20ZM30 111H410M220 20V202" fill="none"/><path id="arms" stroke="#766e9e" stroke-width="1.5" fill="none"/><path id="curve" stroke="#b4a1ff" stroke-width="3" fill="none"/><g fill="#eeeaff" stroke="#8674ed" stroke-width="3" style="cursor:move"><circle id="handle1" r="7" cx="110" cy="70"/><circle id="handle2" r="7" cx="240" cy="42"/></g></svg>
+<article style="text-align:center"><div style="height:120px;display:grid;place-content:center;background:linear-gradient(#162649,#366889);border-radius:7px"><b id="glyph" style="font:44px 'MS Mincho'">風</b></div><small id="curveLabel"></small><button id="replay">重播</button></article></div></section>
+<section hidden id="nodeView"><h2>星屑的生成过程 <span class="pill">交互演示</span></h2><p>选择节点查看参数与数据流。自由连线将在后续版本开放。</p><div class="flow" id="flow"></div><article id="detail"></article></section>
+<section hidden id="aiView"><h2>AI Director <span class="pill">外部 MCP</span></h2><p>此页生成可复制的制作指令。先在外部 AI 客户端中配置 KaraFX MCP，指定与当前界面相同的原稿和视频。这里不会发送媒体或调用模型。</p><textarea rows="6" id="directive"></textarea><div class="flex"><button id="copyPlan" class="main">复制指令</button><small id="planMsg">配置说明见 docs/MCP_API.md</small></div></section></dialog>
+<script>
+const lab=document.getElementById('lab'),el=id=>document.getElementById(id);
+function labView(k){for(const n of ['home','curve','node','ai']){el(n+'View').hidden=n!==k;el(n+'Btn').classList.toggle('active',n===k)}if(k==='curve')redraw();if(k==='ai'){el('directive').value='读取 lyrics_inspect，核对当前第 '+(idx+1)+' 行的 K 值。用 video_frame 与 audio_energy 分析 '+Math.round(t)+' ms 附近的画面和音量。以 '+el('fx').value+' 为起点，先用 effects_plan 试算并通过 render_frame 检查文字可读性。保留原始时轴和译文，向我展示方案。等我确认后再用 ass_export 另存。'}}
+for(const k of ['home','curve','node','ai'])el(k+'Btn').onclick=()=>labView(k);
+el('workspace').onclick=()=>{run(false);lab.showModal();labView('home')};
+el('labClose').onclick=()=>lab.close();el('quick').onclick=()=>{lab.close();tabs(true)};
+el('newAss').onclick=()=>{lab.close();el('assfile').click()};
+el('sample').onclick=()=>{if(confirm('重新载入示例？当前未导出的设置将丢失。'))location.reload()};
+el('copyPlan').onclick=async()=>{await navigator.clipboard.writeText(el('directive').value);el('planMsg').textContent='已复制，请在外部客户端确认素材授权'};
+[['输入','K 音节','从歌词的起止时间与 K 标签得到每个音节的演唱窗口。'],['坐标','字符中心','计算字体的横向进位、锚点与脚本分辨率。'],['粒子','随机方向采样','默认产生 6 个四角星。使用固定种子采样方向、时长、尺寸和颜色。'],['输出','ASS 图层','将背景、主文字、演唱辉光和星光图形合并为可恢复的源行分组。']].forEach(([name,label,desc],i)=>{let n=document.createElement('button');n.className='node';n.innerHTML='<b>'+name+'</b><span>'+label+'</span>';n.onclick=()=>{el('flow').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===n));el('detail').textContent=desc};el('flow').append(n);if(!i)n.click()});
+function redraw(){let [a,b,c,d]=['handle1','handle2'].flatMap(n=>['cx','cy'].map(x=>+el(n).getAttribute(x)));el('arms').setAttribute('d','M30 202L'+a+' '+b+'M410 20L'+c+' '+d);el('curve').setAttribute('d','M30 202C'+[a,b,c,d,410,20].join(' '));let vals=[(a-30)/380,(202-b)/182,(c-30)/380,(202-d)/182].map(n=>n.toFixed(2));el('curveLabel').textContent=vals.join(' · ');el('glyph').animate([{transform:'translateY(30px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:950,easing:'cubic-bezier('+vals.join(',')+')'})}
+el('replay').onclick=redraw;
+for(const n of ['handle1','handle2']){let h=el(n);h.onpointerdown=e=>h.setPointerCapture(e.pointerId);h.onpointermove=e=>{if(!h.hasPointerCapture(e.pointerId))return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(el('graph').getScreenCTM().inverse());h.setAttribute('cx',Math.min(410,Math.max(30,p.x)));h.setAttribute('cy',Math.min(202,Math.max(20,p.y)));redraw()}}
+</script>
+</html>

@@ -1,0 +1,8 @@
+{
+  "style": "JP",
+  "overrides": {
+    "1": {"preset":"summer"},
+    "3": {"preset":"stardust"},
+    "5": {"preset":"space"}
+  }
+}

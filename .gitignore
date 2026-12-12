@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+output/
+dist/
+build/
+.venv/
+*.log
+*.bundle
+.local/
+*.zip
+.env
+/test.ass
+/test.flv
+*.kfxproj
+*.kfxsession
