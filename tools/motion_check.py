@@ -68,7 +68,7 @@ try:
     d.zoom.setCurrentIndex(2)
     wait(lambda: not d.preview.pending)
     assert d.frame!=raw and not d.preview.error
-    assert d.grab().save(str(out/'KaraFX-Animation-0.3.0.png'))
+    assert d.grab().save(str(out/'KaraFX-Animation-0.4.0.png'))
     d.play.click()
     wait(lambda: d.preview.clock is not None)
     assert d.preview.playing

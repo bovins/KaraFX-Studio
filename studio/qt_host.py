@@ -13,7 +13,7 @@ class Window(W.QWidget):
     def __init__(self):
         self.app=W.QApplication.instance() or W.QApplication(sys.argv[:1])
         super().__init__()
-        self.setWindowTitle('KaraFX Studio 0.3   ·   歌词特效工作室')
+        self.setWindowTitle('KaraFX Studio 0.4   ·   歌词特效工作室')
         self.setMinimumSize(1050,675)
         screen=self.app.primaryScreen().availableGeometry()
         self.resize(min(1440,screen.width()-24),min(900,screen.height()-52))
@@ -25,16 +25,23 @@ class Window(W.QWidget):
         self.timer.timeout.connect(self.tick)
         self.timer.start(16)
 
+    def optics(self):
+        from .optics_dialog import OpticsDialog
+        self.edit_dialog(OpticsDialog)
+
     def motion(self):
         if not C.__name__.startswith('PySide6'):
             raise ValueError('动画编辑需要 PySide6')
         from .motion_dialog import MotionDialog
+        self.edit_dialog(MotionDialog)
+
+    def edit_dialog(self,cls):
         editor = self.editor
         if editor.current.locked or editor.row['problem']:
             raise ValueError(editor.row['problem'] or '请先解锁当前行')
         if editor.preview.playing:
             editor.play()
-        dialog = MotionDialog(self)
+        dialog = cls(self)
         try:
             dialog.exec()
         finally:

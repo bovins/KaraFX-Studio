@@ -72,7 +72,7 @@ def draw(e):
         rect(23+i*4,29-v/2,25+i*4,29+v/2,DARK,1)
     text(59,27,'KaraFX',18,FG,bold=True)
     text(133,28,'Studio',16,'#c3bfcd')
-    text(196,30,'0.3',11,ACC)
+    text(196,30,'0.4',11,ACC)
     text(240,29,('●  ' if e.p.dirty else '')+(e.path.name if e.path else e.p.name),13,TEAL if e.p.dirty else MUTED,limit=w-880)
     x=w-617
     for label,fn,width in [('打开',e.open,62),('载入视频',e.attach,78),('保存',e.save,58),('另存',lambda:e.save(True),54),
@@ -207,6 +207,8 @@ def draw(e):
     button(323,B+10,66,'当前句',lambda:setattr(e,'timeline','line'),e.timeline=='line',ht=26)
     if hasattr(e.host,'motion'):
         button(457,B+10,120,'◆   动画图层   '+str(len(s.tracks)),e.host.motion,bool(s.tracks),ht=26)
+    if hasattr(e.host,'optics'):
+        button(584,B+10,116,'粒子与光效',e.host.optics,s.optics.active,ht=26)
     button(396,B+10,50,'全曲',lambda:setattr(e,'timeline','all'),e.timeline=='all',ht=26)
     button(w-333,B+10,98,'仅特效 ASS',lambda:e.export('effects'),ht=26)
     button(w-227,B+10,98,'复制事件行',lambda:e.export('clipboard'),ht=26)
