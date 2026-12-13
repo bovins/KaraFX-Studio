@@ -13,7 +13,7 @@ class Window(W.QWidget):
     def __init__(self):
         self.app=W.QApplication.instance() or W.QApplication(sys.argv[:1])
         super().__init__()
-        self.setWindowTitle('KaraFX Studio 0.5   ·   歌词特效工作室')
+        self.setWindowTitle('KaraFX Studio 0.6   ·   歌词特效工作室')
         self.setMinimumSize(1050,675)
         screen=self.app.primaryScreen().availableGeometry()
         self.resize(min(1440,screen.width()-24),min(900,screen.height()-52))

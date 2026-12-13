@@ -1,3 +1,7 @@
+# 交接记录 · 0.6.0
+
+新增 Song、scene、段落导航和 band 设置，命令行、MCP、桌面、预览和 ASS 输出已接入。旧工程默认 source。工具入口 tools/song_demo.py、tools/song_check.py。转场目标 band 参与缓存键。示例 Refraction 仅打包指定素材。后续可继续做语义主体检测、人声分离、VFR 或按路线推进 0.7 节点组和受限表达式。不得执行字幕内脚本。
+
 # 交接记录 · 0.5.0
 
 本地规则分析、桌面智能编排、L1–L4、MCP 提案和回执已集成。命令行 arrange 与 GUI 复用 karafx/arrange.py。工具入口 tools/arrange_demo.py 和 tools/arrange_check.py。便携版 Cadence 包含示例和分析摘要。仅通过 MCP 适配外部模型，未内置模型或自动上传功能。下一步优先做局部画面亮度和安全区、段落一致性、音乐特征、模型预览反馈及长片性能。保留原始 K 轴和手工图层。

@@ -57,7 +57,7 @@ try:
     assert d.ids==[1,3,5] and d.features.bpm==120 and d.info[1].hits>=2
     assert d.info[3].color and d.info[5].db
     win.app.processEvents()
-    assert d.grab().save(str(out/'KaraFX-Arrange-0.5.0.png'))
+    assert d.grab().save(str(out/'KaraFX-Arrange-0.6.0.png'))
     d.compare.click()
     assert frame!=rendered()
     d.compare.click()

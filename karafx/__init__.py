@@ -6,7 +6,7 @@ from .layout import layout
 from .motion import overlay, tracks, read
 from .optics import Optics, QUALITY, emit, successors, transition
 
-__version__ = '0.5.0'
+__version__ = '0.6.0'
 
 
 @dataclass

@@ -72,7 +72,7 @@ def draw(e):
         rect(23+i*4,29-v/2,25+i*4,29+v/2,DARK,1)
     text(59,27,'KaraFX',18,FG,bold=True)
     text(133,28,'Studio',16,'#c3bfcd')
-    text(196,30,'0.5',11,ACC)
+    text(196,30,'0.6',11,ACC)
     arrange = hasattr(e.host,'arrange')
     text(240,29,('●  ' if e.p.dirty else '')+(e.path.name if e.path else e.p.name),13,TEAL if e.p.dirty else MUTED,limit=w-880-(90 if arrange else 0))
     x=w-617

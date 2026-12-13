@@ -8,7 +8,7 @@ from .editor import Editor
 class Window:
     def __init__(self):
         self.root = r = tk.Tk()
-        r.title('KaraFX Studio 0.5   ·   歌词特效工作室')
+        r.title('KaraFX Studio 0.6   ·   歌词特效工作室')
         w,h=r.winfo_screenwidth(),r.winfo_screenheight()
         r.geometry(f'{min(1440,w-24)}x{min(900,h-90)}')
         r.minsize(1050,675)

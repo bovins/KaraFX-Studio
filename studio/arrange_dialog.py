@@ -4,6 +4,8 @@ from queue import Queue
 from threading import Thread, Event, RLock
 from PySide6 import QtCore as C, QtGui as G, QtWidgets as W
 from karafx.arrange import MODES, STEP, Features, analyze, measure, suggest
+from karafx.song import Song
+from .song_strip import SongStrip, ROLE_NAMES, BAND_NAMES
 from .editor import PRESETS
 from .motion_dialog import STYLE, button, caption, strip
 from .optics_dialog import Monitor
@@ -89,6 +91,9 @@ class Envelope(W.QWidget):
             v = max(values[a:max(b,a+1)],default=-70)
             h = max(1,round(22*10**((v+10)/40)))
             p.fillRect(k,31-h,2,2*h,G.QColor('#9983e8' if v>-65 else '#42465d'))
+        for t in d.features.cuts:
+            if d.start<=t<d.end:
+                p.fillRect(x(t),0,2,55,G.QColor('#ffad72'))
         for t in d.features.peaks:
             if d.start<=t<d.end:
                 p.fillRect(x(t),2,3,7,G.QColor('#70e4d6'))
@@ -105,7 +110,7 @@ class ArrangeDialog(W.QDialog):
         self.setWindowTitle('KaraFX Studio   /   智能编排')
         self.setStyleSheet(SHEET)
         area = host.screen().availableGeometry()
-        self.resize(min(1270,area.width()-32),min(730,area.height()-62))
+        self.resize(min(1270,area.width()-32),min(774,area.height()-62))
         self.editor = e = host.editor
         self.p = p = e.p
         self.media = e.media
@@ -129,6 +134,10 @@ class ArrangeDialog(W.QDialog):
         self.excluded = set()
         self.custom = {}
         self.playing = self.busy = False
+        self.song = None
+        self.roles = {}
+        self.follow = []
+        self.following = False
         self.features = e.features
         self.line = e.id
         self.start,self.end,self.at = 0,1,p.at
@@ -142,9 +151,20 @@ class ArrangeDialog(W.QDialog):
             self.scope.setCurrentIndex(1)
         self.style = W.QComboBox()
         self.style.addItems(['均衡','柔和','动感'])
+        self.design = W.QComboBox()
+        self.design.addItems(['逐句推荐','全曲设计'])
+        self.avoid = W.QCheckBox('自动避让')
+        self.avoid.setChecked(True)
+        self.avoid.setToolTip('估计边缘、运动和字幕重叠。整句固定在一个位置。')
+        self.avoid.hide()
+        if self.proposal:
+            self.design.setCurrentIndex(1)
+            self.design.hide()
+        self.design.currentIndexChanged.connect(self.populate)
+        self.avoid.toggled.connect(self.populate)
         self.scope.currentIndexChanged.connect(self.populate)
         self.style.currentIndexChanged.connect(self.populate)
-        strip(outer,label('智能编排','title'),self.origin,None,self.scope,self.style)
+        strip(outer,label('智能编排','title'),self.origin,None,self.design,self.avoid,self.scope,self.style)
         if self.proposal:
             self.scope.hide()
             self.style.hide()
@@ -155,6 +175,9 @@ class ArrangeDialog(W.QDialog):
         body.addLayout(left,6)
         self.view = Monitor()
         left.addWidget(self.view,1)
+        self.overview = SongStrip(self)
+        self.overview.hide()
+        left.addWidget(self.overview)
         self.wave = Envelope(self)
         left.addWidget(self.wave)
         self.seek = W.QSlider(Qt.Horizontal)
@@ -164,7 +187,9 @@ class ArrangeDialog(W.QDialog):
         self.clock.setMinimumWidth(70)
         self.compare = button('对照原效果',self.request)
         self.compare.setCheckable(True)
-        strip(left,self.play,self.clock,self.seek,self.compare)
+        self.segment = button('播放本段',self.play_segment)
+        self.segment.hide()
+        strip(left,self.play,self.segment,self.clock,self.seek,self.compare)
         self.reason = label()
         self.reason.setWordWrap(True)
         self.reason.setMinimumHeight(42)
@@ -198,6 +223,23 @@ class ArrangeDialog(W.QDialog):
         self.why.setWordWrap(True)
         self.why.setMinimumHeight(36)
         right.addWidget(self.why)
+        self.choices = W.QWidget()
+        pickers = W.QHBoxLayout(self.choices)
+        pickers.setContentsMargins(0,0,0,0)
+        self.role = W.QComboBox()
+        self.role.addItem('自动判断',None)
+        for key,title in ROLE_NAMES.items():
+            self.role.addItem(title,key)
+        self.role.currentIndexChanged.connect(self.change_role)
+        self.band = W.QComboBox()
+        for key,title in BAND_NAMES.items():
+            self.band.addItem(title,key)
+        self.band.currentIndexChanged.connect(self.edit_patch)
+        self.jump = button('看切镜',self.jump_cut)
+        for widget in (label('本段'),self.role,label('本句位置'),self.band,self.jump):
+            pickers.addWidget(widget)
+        self.choices.hide()
+        right.addWidget(self.choices)
         self.details = label()
         self.details.setWordWrap(True)
         self.details.setMinimumHeight(42)
@@ -224,7 +266,7 @@ class ArrangeDialog(W.QDialog):
         self.count = label()
         strip(right,self.select_all,self.select_none,None,self.count)
         self.foot = label('仅修改预设、动效强度与强调色。保留 K 轴、图层及光效。')
-        self.foot.setMinimumWidth(410)
+        self.foot.setMinimumWidth(395)
         self.foot.setSizePolicy(W.QSizePolicy.Ignored,W.QSizePolicy.Preferred)
         self.apply_btn = button('应用勾选行',self.apply)
         self.apply_btn.setObjectName('primary')
@@ -246,6 +288,26 @@ class ArrangeDialog(W.QDialog):
         for widget in (self.play,self.compare,self.seek,self.apply_btn,self.select_all,self.select_none):
             widget.setEnabled(ok)
 
+    def change_role(self):
+        if self.busy or not self.ids or not self.song:
+            return
+        n = self.song.section[self.line]
+        if self.role.currentData():
+            self.roles[n] = self.role.currentData()
+        else:
+            self.roles.pop(n,None)
+        self.populate()
+
+    def jump_cut(self):
+        cuts = self.song.zones[self.line]['cuts']
+        if cuts:
+            target = next((ms for ms in cuts if ms>self.at+500),cuts[0])
+            self.at = max(self.start,target-450)
+            self.request(True)
+
+    def custom_key(self,i):
+        return (self.design.currentIndex(),self.style.currentIndex(),i)
+
     def populate(self):
         if self.features is None:
             return
@@ -253,14 +315,31 @@ class ArrangeDialog(W.QDialog):
         scope = self.selection if self.scope.currentIndex() else self.base.settings
         if self.proposal:
             scope = self.proposal['changes']
-        self.info = measure(self.base,self.features,scope)
+        self.whole = self.design.currentIndex()==1
+        self.avoid.setVisible(self.whole and not self.proposal)
+        mood = MODES[self.style.currentIndex()]
+        if self.whole:
+            if self.song is None:
+                self.song = Song(self.base,self.features)
+            wanted = set(scope)
+            self.info = {i:m for i,m in self.song.info.items() if i in wanted}
+            plan = self.song.plan(mood,self.roles,self.avoid.isChecked())
+            self.patches = {i:plan[i] for i in self.info}
+        else:
+            self.info = measure(self.base,self.features,scope)
+            self.patches = suggest(self.info,mood)
+        if self.proposal:
+            self.patches = self.proposal['changes']
         self.ids = list(self.info)
-        self.patches = self.proposal['changes'] if self.proposal else suggest(self.info,MODES[self.style.currentIndex()])
+        self.segment.setVisible(self.whole and bool(self.ids))
+        self.overview.setVisible(self.whole and bool(self.ids))
+        self.choices.setVisible(self.whole and bool(self.ids) and not self.proposal)
         self.tune.setVisible(bool(self.ids) and not self.proposal)
         if not self.proposal:
             for i in self.ids:
-                if (self.style.currentIndex(),i) in self.custom:
-                    self.patches[i] = self.custom[self.style.currentIndex(),i]
+                override = self.custom.get(self.custom_key(i))
+                if override:
+                    self.patches[i].update(override)
         self.table.setRowCount(0)
         self.table.setRowCount(len(self.ids))
         for j,i in enumerate(self.ids):
@@ -268,6 +347,8 @@ class ArrangeDialog(W.QDialog):
             row = self.p.rows[i-1]
             title = f"{i:02}   {row['text']}"
             change = PRESETS[before.preset]+' → '+PRESETS[after['preset']]
+            if self.whole:
+                change = PRESETS[after['preset']]+'   /   '+BAND_NAMES[after.get('band',before.band)]
             for k,value in enumerate(('',title,change,f"{after['strength']:.0%}")):
                 cell = W.QTableWidgetItem(value)
                 if k==0:
@@ -278,7 +359,11 @@ class ArrangeDialog(W.QDialog):
                 cell.setToolTip(f'第 {i} 行   ·   {value}')
                 self.table.setItem(j,k,cell)
         tempo = f'约 {self.features.bpm} BPM' if self.features.bpm else '无稳定拍速'
-        self.stats.setText('   ·   '.join(filter(None,[tempo,f'{len(self.ids)} 句可编排',self.features.note])))
+        self.table.horizontalHeaderItem(2).setText('方案 / 位置' if self.whole else '原效果 → 方案')
+        parts = [tempo,f'{len(self.ids)} 句可编排']
+        if self.whole:
+            parts.extend((f'{len(self.song.groups)} 段',f'{len(self.features.cuts)} 处切镜候选'))
+        self.stats.setText('   ·   '.join(filter(None,[*parts,self.features.note])))
         self.enable(bool(self.ids))
         if not self.ids:
             self.preview.stop()
@@ -356,9 +441,41 @@ class ArrangeDialog(W.QDialog):
         self.gain.blockSignals(False)
         self.tint.setText('  '+after['accent'])
         self.tint.setStyleSheet('border-left:10px solid '+after['accent'])
+        if self.whole:
+            n = self.song.section[i]
+            role,evidence = self.song.roles[n]
+            zone = self.song.zones[i]
+            band = after.get('band',old.band)
+            self.role.blockSignals(True)
+            self.role.setCurrentIndex(self.role.findData(self.roles[n]) if n in self.roles else 0)
+            self.role.blockSignals(False)
+            self.band.blockSignals(True)
+            self.band.setCurrentIndex(self.band.findData(band))
+            self.band.blockSignals(False)
+            self.jump.setEnabled(bool(zone['cuts']))
+            self.details.setText(self.details.text()+'    ·    '+BAND_NAMES[old.band]+' → '+BAND_NAMES[band])
+            scores = '    '.join(BAND_NAMES[k]+' '+('避开' if k in zone['blocked'] else str(zone['scores'].get(k,'—')))
+                                 for k in ('upper','middle','lower'))
+            self.reason.setText(f'{db}    ·    {light}\n区域干扰（越低越好）    {scores}    ·    橙色为切镜')
+            if band in zone['blocked']:
+                reason = '此位置可能与其他字幕或边缘重叠'
+            elif self.proposal:
+                reason = '外部提案，请核对位置与效果'
+            elif self.custom_key(i) in self.custom:
+                reason = '本句已微调'
+            elif not self.avoid.isChecked():
+                reason = '保留当前位置'
+            else:
+                reason = zone['reason']
+            evidence = '手动指定' if n in self.roles else evidence
+            title = ROLE_NAMES[self.roles.get(n,role)]
+            self.why.setText(f'第 {n} 段  ·  {title}  /  {evidence}\n{reason}    ·    本句切镜 {len(zone["cuts"])} 处')
+            if not self.following:
+                self.request()
+            return
         if self.proposal:
             note = '外部提案。请核对原效果和修改后的画面。'
-        elif (self.style.currentIndex(),i) in self.custom:
+        elif self.custom_key(i) in self.custom:
             note = '已手动调整。点「恢复推荐」可还原本句。'
         else:
             note = {'pulse':'K 起点贴近重音，用缩放强调演唱节奏。',
@@ -375,13 +492,19 @@ class ArrangeDialog(W.QDialog):
     def edit_patch(self, *args, color=None):
         if self.busy or self.proposal or not self.ids:
             return
-        patch = dict(preset=self.preset.currentData(),strength=self.gain.value()/100,
-                     accent=color or self.patches[self.line]['accent'])
-        self.custom[self.style.currentIndex(),self.line] = patch
+        patch = self.custom.setdefault(self.custom_key(self.line),{})
+        if color:
+            patch['accent'] = color
+        elif self.sender() is self.band:
+            patch['band'] = self.band.currentData()
+        elif self.sender() is self.preset:
+            patch['preset'] = self.preset.currentData()
+        else:
+            patch['strength'] = self.gain.value()/100
         self.populate()
 
     def reset_patch(self):
-        self.custom.pop((self.style.currentIndex(),self.line),None)
+        self.custom.pop(self.custom_key(self.line),None)
         self.populate()
 
     def pick(self):
@@ -397,6 +520,7 @@ class ArrangeDialog(W.QDialog):
         self.seek.setValue(at)
         self.seek.blockSignals(False)
         self.wave.update()
+        self.overview.update()
 
     def toggle(self):
         if not self.playing:
@@ -407,13 +531,25 @@ class ArrangeDialog(W.QDialog):
         self.at = value
         self.request()
 
-    def request(self,play=False):
+    def play_segment(self):
+        n = self.song.section[self.line]
+        group = set(self.song.groups[n])
+        rows = [j for j,i in enumerate(self.ids) if i in group]
+        self.table.setCurrentCell(rows[0],1)
+        self.at = self.start
+        self.request(True,rows)
+
+    def request(self,play=False,follow=None):
+        self.follow = follow or []
         self.position(self.at)
         self.playing = play
         self.play.setText('Ⅱ   停止' if play else '▶   试听')
         target = self.base if self.compare.isChecked() else self.candidate
         self.foot.setText('正在合成…')
-        self.preview.request(target,self.media,(960,540),self.at,self.end if play else None,
+        end = self.end
+        if self.follow:
+            end = max(self.p.rows[self.ids[j]-1]['end'] for j in self.follow)
+        self.preview.request(target,self.media,(960,540),self.at,end if play else None,
                              muted=self.editor.muted,delay=0 if play else .12)
 
     def poll(self):
@@ -430,6 +566,16 @@ class ArrangeDialog(W.QDialog):
             self.view.frame = G.QImage(frame.tobytes(),frame.width,frame.height,
                                        frame.width*3,G.QImage.Format_RGB888).copy()
             self.view.update()
+            if self.follow and ms>=self.end:
+                for j in self.follow:
+                    r = self.p.rows[self.ids[j]-1]
+                    if r['start']<=ms<r['end']:
+                        self.following = True
+                        try:
+                            self.table.setCurrentCell(j,1)
+                        finally:
+                            self.following = False
+                        break
             self.position(ms)
             target = self.base if self.compare.isChecked() else self.candidate
             result = target._compiled.get('full')
@@ -438,6 +584,7 @@ class ArrangeDialog(W.QDialog):
             self.foot.setText(f'{kind}    ·    {summary}    ·    保留 K 轴、动画图层与独立光效')
         if done or self.preview.error:
             self.playing = False
+            self.follow = []
             self.play.setText('▶   试听')
         if self.preview.error:
             self.foot.setText(self.preview.error)

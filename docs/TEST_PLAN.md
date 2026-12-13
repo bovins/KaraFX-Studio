@@ -1,3 +1,7 @@
+## 0.6 增量验证
+
+运行 python tools/song_demo.py 生成《折光》，再运行 python tools/song_check.py 验证。18 秒、24 fps、6 行 K 轴，3、4.5、9、12 秒四个预设切镜，两个两句副歌。核对位置推荐、段落条跳转、对照预览、切镜试听、整段连播、手动修改、送审、撤销和工程重开。命令行 --song 与桌面应用后的 ASS 应完全一致。测试包含低亮度差切镜、连续画面、译文占位、切镜间防跳及跨行落点缓存。尚未用真实歌曲校准候选准确率，未做 Aegisub 重存恢复或不同 Windows 清洁机兼容性认证。
+
 ## 0.5 增量验证
 
 运行 python tools/arrange_demo.py 和 python tools/arrange_check.py。示例检测到 120 BPM。检查真实画面、切换前后帧、逐行微调、清空勾选、播放推进、部分应用、撤销、并发过期及本机 L3 提交与回执。另用 python tools/verify.py 回归 14 个预设各三帧。Windows 本机 Aegisub 9820-cibuilds-8165f1ad5 已打开 Cadence.ass，确认 JP 源行注释、K 值、生成图层、时间及 CN 翻译行。未测试 Aegisub 重新保存后的恢复、外部模型服务、真实歌曲长时音画同步或 VFR。

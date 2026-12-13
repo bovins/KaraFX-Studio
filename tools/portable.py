@@ -10,7 +10,7 @@ import shiboken6
 
 base=Path(sys.base_prefix)
 root=Path(__file__).resolve().parents[1]
-destination=root/'dist'/'0.5.0'/'KaraFX-Studio'
+destination=root/'dist'/'0.6.0'/'KaraFX-Studio'
 runtime=destination/'runtime'
 runtime.mkdir(parents=True,exist_ok=True)
 for f in subprocess.check_output(['git','ls-files'],cwd=root).decode().splitlines():
@@ -59,7 +59,8 @@ licenses=runtime/'Qt-licenses'
 licenses.mkdir(exist_ok=True)
 for f in ['LGPL-3.0.txt','GPL-3.0.txt']:
     shutil.copyfile(root/'.local/licenses'/f,licenses/f)
-for f in ['Tide.kfxproj','Tide.ass','Afterglow.kfxproj','Afterglow.ass','Cadence.ass','Cadence.kfxproj','Cadence.json']:
+for f in ['Tide.kfxproj','Tide.ass','Afterglow.kfxproj','Afterglow.ass','Cadence.ass','Cadence.kfxproj','Cadence.json',
+          'Refraction-bg.mp4','Refraction-source.ass','Refraction.ass','Refraction.kfxproj','Refraction.json']:
     shutil.copyfile(root/'output'/f,destination/'examples'/f)
 for n in ['summer','stardust','space','sea']:
     shutil.copyfile(root/f'output/{n}.mp4',destination/f'examples/{n}.mp4')
@@ -70,6 +71,6 @@ for n in ['verification.json','desktop.png']:
 subprocess.run([str(runtime/'python.exe'),'-m','unittest','discover','-s','tests'],cwd=destination,check=True)
 subprocess.run([str(runtime/'python.exe'),'-c','import launch,karafx.mcp,sys; print(sys.path)'],cwd=destination,check=True)
 subprocess.run([str(runtime/'python.exe'),'tools/desktop_check.py'],cwd=destination,check=True)
-for test in ('pyside6_check','motion_check','optics_check','arrange_check'):
+for test in ('pyside6_check','motion_check','optics_check','arrange_check','song_check'):
     subprocess.run([str(runtime/'python.exe'),f'tools/{test}.py'],cwd=destination,check=True)
 print(destination)
