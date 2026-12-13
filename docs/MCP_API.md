@@ -73,3 +73,7 @@ studio_state.optics 提供合法值和默认参数。studio_plan、studio_apply 
 ~~~json
 {"revision":0,"changes":{"1":{"preset":"glow","strength":0.9,"accent":"#FFBD91"},"3":{"preset":"pulse","strength":1.16}}}
 ~~~
+
+## 0.6 全曲设计与位置
+
+studio_state.bands 列出 source、upper、middle、lower，settings 中的 band 在送审和可编辑模式均可使用。未传入时保持该行当前值。仅在单独授权了分析摘要、且桌面完成本地分析后，studio_state.arrangement 才包含全曲设计。analysis 的每行包含段号 section、候选类型 role、依据 evidence 和画面评估 zone。zone.cuts 为句内切镜候选毫秒，scores 为区域干扰评分（越低越好），lights 为亮度百分比，blocked 列出因重叠或边缘被排除的区域。不要把估算当作主体识别结果。changes 默认包含建议位置。要保持当前位置，送审前移除各行 band。文件模式可用 overrides 设置 band。

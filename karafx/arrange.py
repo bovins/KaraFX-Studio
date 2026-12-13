@@ -25,6 +25,8 @@ class Features:
     frames: tuple = ()      # mean RGB at 500 ms
     bpm: int | None = None
     note: str = ''
+    scene: tuple = ()
+    cuts: tuple = ()
 
 
 def audio_stats(raw):
@@ -99,9 +101,10 @@ def analyze(media, ffmpeg, end, stop=None):
     raw = _read(base+['-map','0:a:0','-vn','-af','aresample=4000:async=1:first_pts=0',
                       '-ac','1','-ar','4000','-f','s16le','pipe:1'],stop)
     levels,peaks,bpm = audio_stats(raw)
-    video = _read(base+['-map','0:V:0','-an','-vf','fps=2:start_time=0,scale=1:1:flags=area',
+    from .scene import video_stats, WIDTH, HEIGHT, FPS
+    video = _read(base+['-map','0:V:0','-an','-vf',f'fps={FPS}:start_time=0,scale={WIDTH}:{HEIGHT}:flags=area',
                         '-pix_fmt','rgb24','-f','rawvideo','pipe:1'],stop)
-    frames = tuple(tuple(video[i:i+3]) for i in range(0,len(video)-2,3))
+    frames,scene,cuts = video_stats(video,stop)
     notes = []
     if not levels:
         notes.append('无可用音轨')
@@ -109,7 +112,7 @@ def analyze(media, ffmpeg, end, stop=None):
         notes.append('无可用画面')
     if end > LIMIT:
         notes.append('仅分析前 20 分钟')
-    return Features(levels,peaks,frames,bpm,' · '.join(notes))
+    return Features(levels,peaks,frames,bpm,' · '.join(notes),scene,cuts)
 
 
 def eligible(p, ids):

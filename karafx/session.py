@@ -8,7 +8,8 @@ import secrets
 import threading
 
 from .project import atomic_write
-from .arrange import eligible, report
+from .arrange import eligible
+from .song import Song
 from .optics import Optics, PARTICLES, SHINES, QUALITY
 from .motion import Track, PHASES, EASES, RANGES, MAX_KEYS, MAX_TRACKS
 from dataclasses import asdict
@@ -21,7 +22,7 @@ CHANGE = {
 LIVE = [
     tool('studio_state','Read the currently shared project, revision, selected lines and settings.'),
     tool('studio_plan','Check a proposed batch against the shared revision without modifying the project.',CHANGE),
-    tool('studio_submit','Submit a preset, strength and/or accent proposal for enabled K lines to the desktop for human review. Does not edit.',CHANGE),
+    tool('studio_submit','Submit a preset, strength, band and/or accent proposal for enabled K lines to the desktop for human review. Does not edit.',CHANGE),
     tool('studio_apply','Change unlocked lines in the active shared session as one undoable batch. Requires write permission.',CHANGE)
 ]
 for spec in LIVE[1:]:
@@ -87,7 +88,7 @@ class Bridge:
             data = handle(p,request,self.writable)
             data.update(level=self.level,shared=self.share,receipt=self.receipt)
             if self.share and self.features is not None:
-                data['arrangement'] = report(p,self.features,p.settings)
+                data['arrangement'] = Song(p,self.features).report(p.settings)
             return data
         if self.level<2:
             raise ValueError('当前权限仅允许读取')
@@ -101,15 +102,15 @@ class Bridge:
         if set(opts)!=set(CHANGE) or not isinstance(opts['changes'],dict):
             raise ValueError('需要版本和逐行修改')
         for patch in opts['changes'].values():
-            if not isinstance(patch,dict) or set(patch)-{'preset','strength','accent'}:
-                raise ValueError('审核仅支持 preset、strength、accent')
+            if not isinstance(patch,dict) or set(patch)-{'preset','strength','accent','band'}:
+                raise ValueError('审核仅支持 preset、strength、accent、band')
         checked = p.checked(opts['changes'],True)
         if not checked or set(map(int,opts['changes']))-set(eligible(p,p.settings)):
             raise ValueError('请修改已启用、可编辑的 K 轴行')
         result = handle(p,dict(name='studio_plan',arguments=opts),False)
         token = secrets.token_hex(8)
         self.pending = dict(id=token,revision=p.revision,changes={
-            i:dict(preset=v.preset,strength=v.strength,accent=v.accent) for i,v in checked.items()})
+            i:dict(preset=v.preset,strength=v.strength,accent=v.accent,band=v.band) for i,v in checked.items()})
         self.receipt = dict(id=token,status='pending')
         return dict(**result,**self.receipt)
 
@@ -135,7 +136,7 @@ def handle(p,req,writable):
     options=req.get('arguments',{})
     if op=='studio_state':
         return dict(revision=p.revision,writable=writable,selected=p.selected,at=p.at,
-                    resolution=[p.doc.width,p.doc.height],
+                    resolution=[p.doc.width,p.doc.height],bands=['source','upper','middle','lower'],
                     optics=dict(default=asdict(Optics()),particles=PARTICLES,shine=SHINES,quality=list(QUALITY),
                                 amount=[1,5],radius=[5,400],life=[100,3000],seed=[0,999999]),
                     motion=dict(example=asdict(Track()),phases=PHASES,eases=EASES,ranges=RANGES,

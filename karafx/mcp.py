@@ -21,7 +21,7 @@ EFFECT = {
 OPTIONS = {**EFFECT,
     'lines':{'type':'array','items':{'type':'integer','minimum':1}},
     'overrides':{'type':'object','additionalProperties':{
-        'type':'object','properties':EFFECT,'additionalProperties':False}},
+        'type':'object','properties':{**EFFECT,'band':{'type':'string','enum':['source','upper','middle','lower']}},'additionalProperties':False}},
 }
 TIME = {'at_ms':{'type':'integer','minimum':0,'maximum':86400000}}
 def tool(name,desc,props=None):

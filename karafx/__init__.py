@@ -49,7 +49,7 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
         fx = optics.get(str(e.number),default_fx)
         target = links.get(e.number) if fx.link else None
         linked = overrides.get(str(target.number),{}) if target else {}
-        key = (conf,linked.get('font'),linked.get('mode'))
+        key = (conf,linked.get('font'),linked.get('mode'),linked.get('band'))
         if _project:
             cached = _project._rows.get(e.number)
             if cached and cached[0] == key:
@@ -80,7 +80,7 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
             issue = '无 K 值，整行处理请启用 --plain'
         if not issue:
             try:
-                objects = list(layout(source,e,conf.get('mode',mode)))
+                objects = list(layout(source,e,conf.get('mode',mode),conf.get('band','source')))
                 int(e.fields[0])
             except (KeyError,ValueError,IndexError,OSError) as ex:
                 issue = str(ex)

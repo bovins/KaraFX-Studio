@@ -209,7 +209,7 @@ def transition(doc,e,objects,fx,target,conf):
     if conf.get('font'):
         target = replace(target, style=dict(target.style,fontname=conf['font']))
     try:
-        dst = cloud(target,layout(doc,target,conf.get('mode','syllable')))
+        dst = cloud(target,layout(doc,target,conf.get('mode','syllable'),conf.get('band','source')))
     except (ValueError,KeyError,OSError,IndexError):
         return [],'下一行无法排版'
     src = cloud(e,objects)

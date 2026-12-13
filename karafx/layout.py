@@ -69,7 +69,25 @@ def split_units(units,mode):
     return out
 
 
-def layout(doc,e,mode):
+BANDS = {'upper': .18, 'middle': .5, 'lower': .82}
+
+
+def baseline(doc,e,band='source'):
+    s = e.style
+    height = float(s['fontsize'])*float(s['scaley'])/100
+    if band=='source':
+        vertical = int(e.fields[7]) or int(s['marginv'])
+        y = [doc.height-vertical-height/2,doc.height/2,vertical+height/2][(int(s['alignment'])-1)//3]
+    elif isinstance(band,str) and band in BANDS:
+        y = doc.height*BANDS[band]
+        if height/2 > min(y,doc.height-y):
+            raise ValueError('当前字号超出位置范围')
+    else:
+        raise ValueError('未知字幕位置')
+    return y,height
+
+
+def layout(doc,e,mode,band='source'):
     s,p = e.style,e.fields
     if float(s['angle']) or s['fontname'].startswith('@') or s['borderstyle']!='1':
         raise ValueError('旋转、竖排或特殊边框')
@@ -83,14 +101,14 @@ def layout(doc,e,mode):
         return (font.getlength(text)*size/sum(font.getmetrics()) + float(s['spacing'])*len(text))*scale
     def margin(idx):
         return int(p[idx]) or int(s[('marginl','marginr','marginv')[idx-5]])
-    left,right,vertical = map(margin,(5,6,7))
+    left,right = map(margin,(5,6))
     an = int(s['alignment'])-1
     units = split_units(e.units,mode)
     total = sum(length(u.text) for u in units)
     if total>doc.width-left-right:
         raise ValueError('文本可能自动换行')
     x = [left,(doc.width-total)/2,doc.width-right-total][an%3]
-    y = [doc.height-vertical-height/2,doc.height/2,vertical+height/2][an//3]
+    y,_ = baseline(doc,e,band)
     for u in units:
         w = length(u.text)
         indent = length(u.text[:len(u.text)-len(u.text.lstrip(' '))])

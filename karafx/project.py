@@ -9,7 +9,7 @@ import tempfile
 import re
 from . import generate, inspect, PRESETS, THEMES
 from .ass import Document
-from .layout import fonts
+from .layout import fonts, BANDS
 from .motion import tracks, read
 from .optics import Optics
 
@@ -30,10 +30,13 @@ class Settings:
     hidden: tuple = ()
     tracks: tuple = ()
     optics: Optics = Optics()
+    band: str = 'source'
 
     def __post_init__(self):
         object.__setattr__(self,'tracks',tracks(self.tracks))
         object.__setattr__(self,'optics',read(Optics,self.optics))
+        if self.band not in ('source',*BANDS):
+            raise ValueError('未知字幕位置')
         if self.preset not in PRESETS or self.mode not in ('syllable','line','character'):
             raise ValueError('无效的特效或分组')
         if type(self.strength) not in (int,float) or not 0<=self.strength<=2:

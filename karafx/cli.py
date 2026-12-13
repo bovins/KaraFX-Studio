@@ -19,6 +19,8 @@ def main():
     p.add_argument('--accent')
     p.add_argument('--strength',type=float,default=1)
     p.add_argument('--media',type=Path,help='Local file for arrange')
+    p.add_argument('--song',action='store_true',help='Design consistent sections and suggest safe subtitle bands')
+    p.add_argument('--keep-position',action='store_true',help='Disable automatic repositioning for --song')
     p.add_argument('--mood',choices=['balanced','soft','live'],default='balanced')
     p.add_argument('--config',type=Path)
     p.add_argument('--replace',action='store_true',help='allow replacing an existing output, never input')
@@ -35,7 +37,12 @@ def main():
             from .arrange import analyze, binary, report
             project = Project(doc)
             analysis = analyze(a.media,binary('ffmpeg'),max(r['end'] for r in project.rows))
-            plan = report(project,analysis,a.lines if a.lines is not None else project.settings,a.mood)
+            ids = a.lines if a.lines is not None else project.settings
+            if a.song:
+                from .song import Song
+                plan = Song(project,analysis).report(ids,a.mood,avoid=not a.keep_position)
+            else:
+                plan = report(project,analysis,ids,a.mood)
             if a.output:
                 if a.output.suffix.lower()!='.ass' or not plan['changes']:
                     p.error('请指定新的 .ass 文件，并确认有可编排 K 轴行')

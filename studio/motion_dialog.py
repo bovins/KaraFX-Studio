@@ -195,7 +195,7 @@ class MotionDialog(W.QDialog):
         setting = self.editor.current
         if setting.font:
             self.entry = replace(self.entry,style=dict(self.entry.style,fontname=setting.font))
-        self.objects = list(layout(self.p.doc,self.entry,setting.mode))
+        self.objects = list(layout(self.p.doc,self.entry,setting.mode,setting.band))
         if not self.objects:
             raise ValueError('当前行没有可用排版单元')
         self.preview = Preview()

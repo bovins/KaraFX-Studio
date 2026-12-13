@@ -12,7 +12,7 @@ def background(size):
 
 
 def draft(p,at,size,original):
-    from karafx.layout import split_units
+    from karafx.layout import split_units, BANDS
     im=background(size).copy()
     g=ImageDraw.Draw(im,'RGBA')
     w,h=size
@@ -39,6 +39,8 @@ def draft(p,at,size,original):
             total=sum(widths)
         x=(w-total)/2
         cy=mv+height/2 if align>6 else h-mv-height/2 if align<4 else h*.5
+        if active and s.band in BANDS:
+            cy = BANDS[s.band]*h
         for i,(u,advance) in enumerate(zip(units,widths)):
             hot=u.start<=at<u.end
             progress=(at-u.start)/max(1,u.end-u.start)

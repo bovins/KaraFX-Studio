@@ -27,3 +27,7 @@ optics 为可选对象，缺省不生成附加事件。单行局部修改会保�
 ~~~
 
 particles 可选 off、dust、shards、orbit。shine 可选 off、left、right。link 是独立的跨行开关。quality 可选 draft、standard、fine，控制单位粒子数、轨道分段、转场粒子数和曲线细分。amount 为 1–5 的整数，radius 为 5–400 脚本像素，life 为 100–3000 毫秒的基准粒子寿命，seed 为 0–999999 的整数。光效不更改原始 K 或原行时间。单行 2 万和工程 20 万的事件预算同样适用于启用光效的工程。
+
+## 0.6 垂直位置
+
+每行设置 band 默认为 source，读取原样式和边距。upper、middle、lower 将生成文字的中心分别设为脚本高度的 18%、50%、82%，保留水平对齐和 K 轴。轨迹、光效与跨行转场引用同一位置。段落分类和分析数据不写入工程，仅保存实际应用的行参数。旧工程缺少 band 时使用 source。
