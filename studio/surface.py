@@ -72,9 +72,12 @@ def draw(e):
         rect(23+i*4,29-v/2,25+i*4,29+v/2,DARK,1)
     text(59,27,'KaraFX',18,FG,bold=True)
     text(133,28,'Studio',16,'#c3bfcd')
-    text(196,30,'0.4',11,ACC)
-    text(240,29,('●  ' if e.p.dirty else '')+(e.path.name if e.path else e.p.name),13,TEAL if e.p.dirty else MUTED,limit=w-880)
+    text(196,30,'0.5',11,ACC)
+    arrange = hasattr(e.host,'arrange')
+    text(240,29,('●  ' if e.p.dirty else '')+(e.path.name if e.path else e.p.name),13,TEAL if e.p.dirty else MUTED,limit=w-880-(90 if arrange else 0))
     x=w-617
+    if arrange:
+        button(x-90,13,82,'待审核' if e.last_pending else '智能编排',e.host.arrange,bool(e.last_pending))
     for label,fn,width in [('打开',e.open,62),('载入视频',e.attach,78),('保存',e.save,58),('另存',lambda:e.save(True),54),
                            ('撤销',e.history,54),('重做',lambda:e.history(True),54),
                            ('断开 AI' if e.bridge else 'AI 连接',e.connect,74),('导出 ASS',e.export,101)]:

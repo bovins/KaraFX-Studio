@@ -176,7 +176,7 @@ def suggest(measures, mode='balanced'):
     changes = {}
     for i,m in measures.items():
         audio = 0 if m.db is None else max(-1,min(1,(m.db-center)/9))
-        energy = max(0,min(1,.34+.29*audio+.09*(m.density-2)+min(.27,m.hits*.07)))
+        energy = max(0,min(1,.34+.29*audio+.09*(m.density-2)+min(.32,m.hits*.06)))
         if m.db is not None and m.db < -60:
             energy = 0
         if mode=='soft' or energy < .22 or (m.motion or 0)>36:
@@ -184,7 +184,7 @@ def suggest(measures, mode='balanced'):
         elif m.density>4.5:
             preset = 'sweep'
         elif mode=='live' or energy>.64:
-            preset = 'pulse' if m.hits else 'stardust'
+            preset = 'pulse' if m.hits and (m.light is None or m.light>=42) else 'stardust'
         elif m.light is not None and m.light<42:
             preset = 'glow'
         else:
@@ -199,4 +199,3 @@ def report(p, features, ids, mode='balanced'):
     return dict(bpm=features.bpm, note=features.note, revision=p.revision,
                 analysis={str(i):asdict(m) for i,m in info.items()},
                 changes={str(i):patch for i,patch in suggest(info,mode).items()})
-

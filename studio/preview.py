@@ -41,6 +41,7 @@ class Preview:
         self.temp=tempfile.TemporaryDirectory(prefix='kfx-video-',ignore_cleanup_errors=True)
         self.generation=0
         self.workers=[]
+        self.threads=[]
         self.playing=False
         self.clock=None
         self.job=None
@@ -163,7 +164,10 @@ class Preview:
                     old.unlink()
                 except OSError:
                     pass
-            threading.Thread(target=self._worker,args=args,daemon=True).start()
+            self.threads = [t for t in self.threads if t.is_alive()]
+            decoder = threading.Thread(target=self._worker,args=args,daemon=True)
+            self.threads.append(decoder)
+            decoder.start()
         now=time.monotonic()
         im,at=None,None
         while not self.frames.empty():
@@ -196,4 +200,12 @@ class Preview:
 
     def close(self):
         self.stop()
-        self.temp.cleanup()
+        # Each decoder owns its .ass until its subprocess has closed the file.
+        def cleanup():
+            for thread in self.threads:
+                thread.join()
+            self.temp.cleanup()
+        if any(t.is_alive() for t in self.threads):
+            threading.Thread(target=cleanup,daemon=False).start()
+        else:
+            cleanup()

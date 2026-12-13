@@ -1,3 +1,7 @@
+## 0.5 增量验证
+
+运行 python tools/arrange_demo.py 和 python tools/arrange_check.py。示例检测到 120 BPM。检查真实画面、切换前后帧、逐行微调、清空勾选、播放推进、部分应用、撤销、并发过期及本机 L3 提交与回执。另用 python tools/verify.py 回归 14 个预设各三帧。Windows 本机 Aegisub 9820-cibuilds-8165f1ad5 已打开 Cadence.ass，确认 JP 源行注释、K 值、生成图层、时间及 CN 翻译行。未测试 Aegisub 重新保存后的恢复、外部模型服务、真实歌曲长时音画同步或 VFR。
+
 # 0.4 验收
 
 - 49 项自动化回归，追加字形采样、三档精度、随机种子、双向光带、转场跳过与缓存、短 K、工程、MCP 与参数校验。

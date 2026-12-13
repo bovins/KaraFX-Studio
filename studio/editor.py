@@ -70,6 +70,8 @@ class Editor:
     def load(self,p,path,media=None):
         self.disconnect()
         self.p=p
+        self.features=None
+        self.last_pending=None
         self.path=path
         self.media=media
         self.video_length=duration(media) if media else 0
@@ -123,6 +125,12 @@ class Editor:
         path=Path(path).resolve(strict=True)
         if path.suffix.lower() not in EXTENSIONS:
             raise ValueError('不支持该媒体格式')
+        with self.p.lock:
+            self.features=None
+            if self.bridge:
+                self.bridge.features=None
+                if self.bridge.pending:
+                    self.bridge.resolve(self.bridge.pending,'expired')
         self.media=path
         self.video_length=duration(self.media)
         self.p.media_name=path.name
@@ -174,14 +182,23 @@ class Editor:
             return
         if not self.host.confirm('共享当前工程','允许本机外部 MCP 客户端读取当前字幕与配置？\n客户端可能将内容发送至其配置的模型。未授权的素材请勿共享。'):
             return
-        writable=self.host.confirm('编辑权限','允许修改未锁定行的参数？\n选择否仅允许读取和试算。可随时断开。')
+        if hasattr(self.host,'permissions'):
+            options=self.host.permissions()
+            if options is None:
+                return
+            level,share=options
+        else:
+            level=4 if self.host.confirm('编辑权限','允许修改未锁定行的参数？\n选择否仅允许读取和试算。可随时断开。') else 2
+            share=False
         path=self.host.save('创建本地会话凭证（请勿分享）','editing.kfxsession','.kfxsession')
         if not path:
             return
         if Path(path).exists() or Path(path).suffix.lower()!='.kfxsession':
             raise ValueError('请另选未占用的 .kfxsession 文件名')
-        self.bridge=Bridge(self.p,path,writable)
-        self.msg='AI 会话 · '+('可编辑' if writable else '只读')
+        self.bridge=Bridge(self.p,path,level=level,share=share)
+        if share:
+            self.bridge.features=self.features
+        self.msg=f'AI 会话 · L{level}'
         cmd=f'"{Path(os.sys.executable)}" -m karafx.mcp --session "{path}"'
         self.host.clipboard(cmd)
         self.host.info('已复制 MCP 启动命令',cmd+'\n\n在本机 MCP 客户端使用以上命令。关闭当前会话后失效。')
@@ -328,6 +345,16 @@ class Editor:
         self.refresh(self.preview.playing)
 
     def tick(self):
+        with self.p.lock:
+            pending=self.bridge.pending if self.bridge else None
+            if pending and pending['revision']!=self.p.revision:
+                self.bridge.resolve(pending,'expired')
+                pending=None
+            if pending is not self.last_pending:
+                self.last_pending=pending
+                self.redraw=True
+                if pending:
+                    self.msg='外部 AI 已提交方案，点击「待审核」查看'
         if self.last_rev!=self.p.revision:
             self.msg=self.p.last_action
             self.refresh()

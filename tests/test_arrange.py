@@ -105,4 +105,3 @@ class Arrangement(unittest.TestCase):
             with self.assertRaises(ValueError):
                 remote(b.path,'studio_submit',dict(revision=1,changes={i:patch}))
         self.assertIsNone(b.pending)
-
