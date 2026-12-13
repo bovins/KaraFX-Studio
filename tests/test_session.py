@@ -34,7 +34,8 @@ class Shared(unittest.TestCase):
         result=subprocess.run([sys.executable,'-m','karafx.mcp','--session',str(self.path)],
                               input=data,text=True,check=True,capture_output=True,timeout=15)
         _,lst,res=map(json.loads,result.stdout.splitlines())
-        self.assertEqual(len(lst['result']['tools']),3)
+        self.assertEqual({t['name'] for t in lst['result']['tools']},
+                         {'studio_state','studio_plan','studio_apply','studio_submit'})
         self.assertFalse(res['result']['isError'])
         self.assertEqual(self.p.settings[1].preset,'stardust')
         with self.assertRaises(ValueError):

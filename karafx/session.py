@@ -8,6 +8,7 @@ import secrets
 import threading
 
 from .project import atomic_write
+from .arrange import eligible, report
 from .optics import Optics, PARTICLES, SHINES, QUALITY
 from .motion import Track, PHASES, EASES, RANGES, MAX_KEYS, MAX_TRACKS
 from dataclasses import asdict
@@ -20,6 +21,7 @@ CHANGE = {
 LIVE = [
     tool('studio_state','Read the currently shared project, revision, selected lines and settings.'),
     tool('studio_plan','Check a proposed batch against the shared revision without modifying the project.',CHANGE),
+    tool('studio_submit','Submit a preset, strength and/or accent proposal for enabled K lines to the desktop for human review. Does not edit.',CHANGE),
     tool('studio_apply','Change unlocked lines in the active shared session as one undoable batch. Requires write permission.',CHANGE)
 ]
 for spec in LIVE[1:]:
@@ -27,10 +29,18 @@ for spec in LIVE[1:]:
 
 
 class Bridge:
-    def __init__(self,project,path,writable=False):
+    def __init__(self,project,path,writable=False,*,level=None,share=False):
+        self.project = project
+        self.level = level if level is not None else (4 if writable else 2)
+        if type(self.level)!=int or not 1<=self.level<=4:
+            raise ValueError('无效的会话权限')
+        self.share = share
+        self.features = None
+        self.pending = None
+        self.receipt = None
         self.path = Path(path)
         self.secret = secrets.token_urlsafe(32)
-        self.writable = writable
+        self.writable = self.level == 4
         self.active = True
         bridge = self
 
@@ -48,10 +58,7 @@ class Bridge:
                     if not 0<size<=256*1024:
                         raise ValueError('请求大小无效')
                     request=json.loads(self.rfile.read(size))
-                    with project.lock:
-                        if not bridge.active:
-                            raise ValueError('会话已撤销')
-                        result=handle(project,request,bridge.writable)
+                    result=bridge.call(request)
                     body=json.dumps({'result':result},ensure_ascii=False).encode()
                 except Exception as ex:
                     body=json.dumps({'error':str(ex)}).encode()
@@ -65,8 +72,58 @@ class Bridge:
         atomic_write(self.path,json.dumps({'port':self.server.server_port,'token':self.secret}).encode())
         threading.Thread(target=self.server.serve_forever,args=(.1,),daemon=True).start()
 
+    def call(self,request):
+        with self.project.lock:
+            if not self.active:
+                raise ValueError('会话已撤销')
+            return self._call(request)
+
+    def _call(self,request):
+        p = self.project
+        name = request['name']
+        if self.pending and self.pending['revision']!=p.revision:
+            self.resolve(self.pending,'expired')
+        if name=='studio_state':
+            data = handle(p,request,self.writable)
+            data.update(level=self.level,shared=self.share,receipt=self.receipt)
+            if self.share and self.features is not None:
+                data['arrangement'] = report(p,self.features,p.settings)
+            return data
+        if self.level<2:
+            raise ValueError('当前权限仅允许读取')
+        if name!='studio_submit':
+            return handle(p,request,self.writable)
+        if self.level<3:
+            raise ValueError('未启用提案权限')
+        if self.pending:
+            raise ValueError('已有待审核提案，请等待处理')
+        opts = request.get('arguments',{})
+        if set(opts)!=set(CHANGE) or not isinstance(opts['changes'],dict):
+            raise ValueError('需要版本和逐行修改')
+        for patch in opts['changes'].values():
+            if not isinstance(patch,dict) or set(patch)-{'preset','strength','accent'}:
+                raise ValueError('审核仅支持 preset、strength、accent')
+        checked = p.checked(opts['changes'],True)
+        if not checked or set(map(int,opts['changes']))-set(eligible(p,p.settings)):
+            raise ValueError('请修改已启用、可编辑的 K 轴行')
+        result = handle(p,dict(name='studio_plan',arguments=opts),False)
+        token = secrets.token_hex(8)
+        self.pending = dict(id=token,revision=p.revision,changes={
+            i:dict(preset=v.preset,strength=v.strength,accent=v.accent) for i,v in checked.items()})
+        self.receipt = dict(id=token,status='pending')
+        return dict(**result,**self.receipt)
+
+    def resolve(self,proposal,status,ids=()):
+        with self.project.lock:
+            if not self.active or proposal is None or proposal is not self.pending:
+                raise ValueError('提案已撤销或过期')
+            self.receipt = dict(id=proposal['id'],status=status,accepted=list(ids))
+            self.pending = None
+
     def close(self):
-        self.active=False
+        with self.project.lock:
+            self.active=False
+            self.pending = self.features = None
         self.server.shutdown()
         self.server.server_close()
         if self.path.exists() and self.secret in self.path.read_text(encoding='utf8'):

@@ -1,7 +1,7 @@
 """Bounded background decoding and subtitle compositing. No server or streaming URLs."""
 import os
 import queue
-import shutil
+from karafx.arrange import binary
 import subprocess as sp
 import tempfile
 import threading
@@ -13,13 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 COVER = ROOT/'studio/twilight.jpg'
 FPS=24
 FLAGS = getattr(sp,'CREATE_NO_WINDOW',0)
-
-
-def binary(name):
-    for path in [ROOT/'bin'/(name+'.exe'),Path('C:/Program Files/ffmpeg/bin')/(name+'.exe')]:
-        if path.is_file():
-            return str(path)
-    return shutil.which(name)
 
 
 def duration(file):

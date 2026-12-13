@@ -6,7 +6,7 @@ from . import generate, inspect, PRESETS
 
 def main():
     p = argparse.ArgumentParser(prog='karafx')
-    p.add_argument('command',choices=['inspect','generate','restore','presets'])
+    p.add_argument('command',choices=['inspect','generate','restore','presets','arrange'])
     p.add_argument('source',type=Path,nargs='?')
     p.add_argument('-o','--output',type=Path)
     p.add_argument('--preset',choices=PRESETS,default='summer')
@@ -18,6 +18,8 @@ def main():
     p.add_argument('--seed',type=int,default=17)
     p.add_argument('--accent')
     p.add_argument('--strength',type=float,default=1)
+    p.add_argument('--media',type=Path,help='Local file for arrange')
+    p.add_argument('--mood',choices=['balanced','soft','live'],default='balanced')
     p.add_argument('--config',type=Path)
     p.add_argument('--replace',action='store_true',help='allow replacing an existing output, never input')
     a = p.parse_args()
@@ -28,6 +30,23 @@ def main():
         p.error('请指定输入 ASS 文件')
     try:
         doc = a.source.read_bytes().decode('utf-8')
+        if a.command=='arrange':
+            from .project import Project
+            from .arrange import analyze, binary, report
+            project = Project(doc)
+            analysis = analyze(a.media,binary('ffmpeg'),max(r['end'] for r in project.rows))
+            plan = report(project,analysis,a.lines if a.lines is not None else project.settings,a.mood)
+            if a.output:
+                if a.output.suffix.lower()!='.ass' or not plan['changes']:
+                    p.error('请指定新的 .ass 文件，并确认有可编排 K 轴行')
+                result = generate(doc,lines=set(map(int,plan['changes'])),overrides=plan['changes'])
+                if not result.processed:
+                    p.error('无可生成行，请检查字体和字幕')
+                with a.output.open('xb') as out:
+                    out.write(result.text.encode())
+                plan.update(events=result.events,warnings=result.warnings)
+            print(json.dumps(plan,indent=2))
+            return
         if a.command=='inspect':
             print(json.dumps(inspect(doc),indent=2))
             return
