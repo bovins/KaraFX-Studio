@@ -53,3 +53,11 @@ studio_state 返回 resolution、motion 参数范围、示例和选中行的 pai
 ~~~json
 {"revision":0,"changes":{"1":{"tracks":[{"name":"浮光","phase":"sing","unit":3,"end":120}]},"2":{"enabled":true,"mode":"line","tracks":[{"phase":"enter"}]}}}
 ~~~
+
+## 0.4 光效控制
+
+studio_state.optics 提供合法值和默认参数。studio_plan、studio_apply 接收 [工程格式](PROJECT_FORMAT.md) 所列的 optics 对象。先试算事件量与转场警告，写入仍需可编辑会话、最新版本和未锁定行。示例参数如下。
+
+~~~json
+{"revision":0,"changes":{"1":{"optics":{"particles":"orbit","shine":"right","link":true,"quality":"draft"}}}}
+~~~

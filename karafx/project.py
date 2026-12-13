@@ -10,7 +10,8 @@ import re
 from . import generate, inspect, PRESETS, THEMES
 from .ass import Document
 from .layout import fonts
-from .motion import tracks
+from .motion import tracks, read
+from .optics import Optics
 
 MAX_HISTORY = 80
 FORMAT = 'karafx-project/1'
@@ -28,9 +29,11 @@ class Settings:
     layer: int = 0
     hidden: tuple = ()
     tracks: tuple = ()
+    optics: Optics = Optics()
 
     def __post_init__(self):
         object.__setattr__(self,'tracks',tracks(self.tracks))
+        object.__setattr__(self,'optics',read(Optics,self.optics))
         if self.preset not in PRESETS or self.mode not in ('syllable','line','character'):
             raise ValueError('无效的特效或分组')
         if type(self.strength) not in (int,float) or not 0<=self.strength<=2:
@@ -52,6 +55,8 @@ class Settings:
             raise ValueError('未知或空的参数')
         if 'preset' in values and 'accent' not in values:
             values = dict(values,accent=THEMES.get(values['preset'],'#89EDFF'))
+        if isinstance(values.get('optics'),dict) and values['optics']:
+            values = dict(values,optics={**asdict(self.optics),**values['optics']})
         return replace(self,**values)
 
 

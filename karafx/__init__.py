@@ -3,7 +3,8 @@ from dataclasses import dataclass, replace
 from .ass import Document, block, restore
 from .effects import PRESETS, BASIC, THEMES, Context, effect, color
 from .layout import layout
-from .motion import overlay, tracks
+from .motion import overlay, tracks, read
+from .optics import Optics, QUALITY, emit, successors, transition
 
 __version__ = '0.3.0'
 
@@ -37,15 +38,23 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
     generated = {}
     overrides = overrides or {}
     total = 0
-    has_tracks = any(v.get("tracks") for v in overrides.values())
+    optics = {i:read(Optics,v.get('optics',{})) for i,v in overrides.items()}
+    links = successors(source) if any(fx.link for fx in optics.values()) else {}
+    has_tracks = any(v.get('tracks') or optics[i].active for i,v in overrides.items())
+    default_fx = Optics()
     for e in source.entries:
         if (lines is not None and e.number not in lines) or (style and e.fields[3]!=style):
             continue
         conf = overrides.get(str(e.number),{})
+        fx = optics.get(str(e.number),default_fx)
+        target = links.get(e.number) if fx.link else None
+        linked = overrides.get(str(target.number),{}) if target else {}
+        key = (conf,linked.get('font'),linked.get('mode'))
         if _project:
             cached = _project._rows.get(e.number)
-            if cached and cached[0] == conf:
+            if cached and cached[0] == key:
                 generated[e.index] = cached[1]
+                warnings.extend(cached[2])
                 total += len(cached[1])
                 if has_tracks and total>200000:
                     raise ValueError("动画事件过多，请减少图层")
@@ -79,26 +88,40 @@ def generate(doc, preset='summer', *, mode='syllable', plain=False, seed=17,
             warnings.append(f'第 {e.number} 行跳过：{issue}')
             continue
         events = []
+        notes = []
+        def append(layer):
+            nonlocal total
+            if 'layer' in conf:
+                layer.z += int(conf['layer'])
+            events.append(layer.compile(e))
+            total += 1
+            if ((extra or fx.active) and len(events)>20000) or (has_tracks and total>200000):
+                raise ValueError(f'第 {e.number} 行超出事件预算，请减小粒子强度、降低精度或缩小选区')
         for j,(u,x,y,w,h) in enumerate(objects):
             ctx = Context(e,u,x,y,w,h,j,seed,tint,gain)
             PRESETS[name](ctx)
             for z, motion in enumerate(extra, 5):
-                overlay(ctx, motion, z)
+                overlay(ctx, motion, z, QUALITY[fx.quality][3])
+            if fx.active:
+                emit(ctx,fx)
             for layer in ctx.layers:
-                if layer.z in conf.get('hidden',()):
+                vector = layer.z==16 or (layer.z==0 and any(r'\p1' in tag for tag in layer.tags))
+                if not vector and layer.z in conf.get('hidden',()):
                     continue
-                if face and layer.z!=4:
+                if face and layer.z!=4 and not vector:
                     layer.add(r'\fn'+face)
-                if 'layer' in conf:
-                    layer.z += int(conf['layer'])
-                events.append(layer.compile(e))
-                total += 1
-                if extra and len(events)>20000 or has_tracks and total>200000:
-                    raise ValueError('动画事件过多，请缩小选区、减少关键帧或使用线性曲线')
+                append(layer)
+        if fx.link:
+            flights,warning = transition(source,e,objects,fx,target,linked)
+            if warning:
+                notes.append(f'第 {e.number} 行跳过转场：{warning}')
+            for layer in flights:
+                append(layer)
+        warnings.extend(notes)
         if events:
             generated[e.index] = events
             if _project:
-                _project._rows[e.number] = (conf, events)
+                _project._rows[e.number] = (key, events, notes)
     count = sum(map(len,generated.values()))
     if output=='clipboard':
         return Result(source.nl.join(row for group in generated.values() for row in group),

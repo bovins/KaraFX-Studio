@@ -8,6 +8,7 @@ import secrets
 import threading
 
 from .project import atomic_write
+from .optics import Optics, PARTICLES, SHINES, QUALITY
 from .motion import Track, PHASES, EASES, RANGES, MAX_KEYS, MAX_TRACKS
 from dataclasses import asdict
 from .mcp import tool, as_text
@@ -78,6 +79,8 @@ def handle(p,req,writable):
     if op=='studio_state':
         return dict(revision=p.revision,writable=writable,selected=p.selected,at=p.at,
                     resolution=[p.doc.width,p.doc.height],
+                    optics=dict(default=asdict(Optics()),particles=PARTICLES,shine=SHINES,quality=list(QUALITY),
+                                amount=[1,5],radius=[5,400],life=[100,3000],seed=[0,999999]),
                     motion=dict(example=asdict(Track()),phases=PHASES,eases=EASES,ranges=RANGES,
                                 max_tracks=MAX_TRACKS,max_keys=MAX_KEYS,
                                 units='t: 0..1000, x/y: script pixels, start/end/delay: ms, unit: 0 all or 1-based'),
@@ -94,6 +97,8 @@ def handle(p,req,writable):
         return dict(changed=n,events=result.events,warnings=result.warnings,revision=p.revision)
     if not writable:
         raise ValueError('只读会话')
+    if any('optics' in patch or 'tracks' in patch for patch in changes.values()):
+        p.compile(propose=changes)
     p.change(changes,'AI · 批量编辑',options['revision'],True)
     return dict(changed=n,revision=p.revision)
 

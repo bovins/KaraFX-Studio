@@ -101,7 +101,7 @@ def tracks(raw):
     return tuple(read(Track,x) for x in raw)
 
 
-def overlay(ctx, track, z):
+def overlay(ctx, track, z, limit=8):
     if not track.visible or track.unit not in (0, ctx.index+1):
         return
     a,b = track.window(ctx.entry, ctx.unit, ctx.index)
@@ -115,7 +115,7 @@ def overlay(ctx, track, z):
     # ASS move is linear. Approximate eased paths with bounded, adjacent centisecond spans.
     times = {a,b}
     for p,q in zip(track.keys,track.keys[1:]):
-        count = 1 if track.ease=='linear' else min(8,ceil((q.t-p.t)*(b-a)/50000))
+        count = 1 if track.ease=='linear' else min(limit,ceil((q.t-p.t)*(b-a)/(400000/limit)))
         for i in range(1,count+1):
             t = p.t+(q.t-p.t)*i/count
             times.add(a+round(t*(b-a)/10000)*10)

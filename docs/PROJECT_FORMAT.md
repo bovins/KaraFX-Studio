@@ -17,3 +17,13 @@
 ~~~json
 {"tracks":[{"name":"回声","unit":2,"phase":"sing","end":180,"ease":"out","keys":[{"t":0,"opacity":80},{"t":1000,"x":36,"y":-60,"scale":126,"opacity":0}]}]}
 ~~~
+
+## 0.4 光效
+
+optics 为可选对象，缺省不生成附加事件。单行局部修改会保留其余光效参数，空对象恢复默认。示例：
+
+~~~json
+{"optics":{"particles":"dust","shine":"right","link":true,"quality":"standard","amount":3,"radius":74,"life":650,"seed":17,"tint":"#89EDFF"}}
+~~~
+
+particles 可选 off、dust、shards、orbit。shine 可选 off、left、right。link 是独立的跨行开关。quality 可选 draft、standard、fine，控制单位粒子数、轨道分段、转场粒子数和曲线细分。amount 为 1–5 的整数，radius 为 5–400 脚本像素，life 为 100–3000 毫秒的基准粒子寿命，seed 为 0–999999 的整数。光效不更改原始 K 或原行时间。单行 2 万和工程 20 万的事件预算同样适用于启用光效的工程。
